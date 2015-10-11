@@ -2,7 +2,24 @@
 
 * [企画](plan)
 
+## 大まかな作業
+
+1. Brainf*ck インタプリタ
+2. VAX 逆アセンブラ
+3. VAX インタプリタ（ユーザーモード）
+
 ## 外部記事
+
+* [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
+* [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
+
+## サンプル実装
+
+#### VAX 逆アセンブラ
+
+* https://bitbucket.org/7shi/vax/src/tip/src/vax/Main.java
+* https://gist.github.com/kusabanachi/40795cbed60f65151739
+* https://github.com/hiro4669/ve3
 
 ## TODO
 
