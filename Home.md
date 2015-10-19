@@ -17,6 +17,7 @@
 ## 関連記事
 
 * [技術書を出版するには](https://gist.github.com/7shi/b4c68e6eaf4e1f514fe1)
+* [PDP-11の学習資料](https://bitbucket.org/7shi/ikebin/wiki/pdp11) これをVAX化したい
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 
