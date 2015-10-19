@@ -1,4 +1,4 @@
-低レイヤ教育研究会での作業などをまとめていきます。
+[低レイヤ教育研究会](http://lowedu.connpass.com/)での作業などをまとめていきます。
 
 * [企画](plan)
 * [技術書を出版するには](https://gist.github.com/7shi/b4c68e6eaf4e1f514fe1)
