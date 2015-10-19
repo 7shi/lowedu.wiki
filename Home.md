@@ -8,12 +8,24 @@
 2. VAX 逆アセンブラ
 3. VAX インタプリタ（ユーザーモード）
 
-## 外部記事
+## TODO
+
+* Brainf*ckの分かりやすい補助教材
+* VAXの逆アセンブラを作る手順
+* VAXのインタプリタを作るための素材
+
+## 関連記事
 
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 
 ## サンプル実装
+
+#### Brainf*ck
+
+* http://7shi.bitbucket.org/brainfuck/
+* https://gist.github.com/7shi/5080872
+* https://github.com/quwahara/VisualBrainfuckJs
 
 #### VAX 逆アセンブラ
 
@@ -25,9 +37,3 @@
 
 * https://gist.github.com/kusabanachi/1638f5dc5fb93d420067
 * https://gist.github.com/kusabanachi/0763408e4397b73036ca
-
-## TODO
-
-* Brainf*ckの分かりやすい補助教材
-* VAXの逆アセンブラを作る手順
-* VAXのインタプリタを作るための素材
