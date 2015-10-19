@@ -21,6 +21,11 @@
 * https://gist.github.com/kusabanachi/40795cbed60f65151739
 * https://github.com/hiro4669/ve3
 
+#### VAX Hello World
+
+* https://gist.github.com/kusabanachi/1638f5dc5fb93d420067
+* https://gist.github.com/kusabanachi/0763408e4397b73036ca
+
 ## TODO
 
 * Brainf*ckの分かりやすい補助教材
