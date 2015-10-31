@@ -42,3 +42,9 @@
 
 * https://gist.github.com/kusabanachi/1638f5dc5fb93d420067
 * https://gist.github.com/kusabanachi/0763408e4397b73036ca
+
+## 関連情報
+
+* [NetBSD/vax 6.1.5 on simh emulating VAX 11/780](http://dmesgd.nycbug.org/index.cgi?action=dmesgd&do=view&id=2841)
+* [NetBSD/vax 7.0 on simh emulating MicroVAX 3900](http://dmesgd.nycbug.org/index.cgi?action=dmesgd&do=view&id=2842)
+    * gccが落ちる（[参考1](https://twitter.com/tsutsuii/status/660263719960600576)、[参考2](https://twitter.com/tsutsuii/status/660271693714227200)）
