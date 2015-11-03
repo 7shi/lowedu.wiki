@@ -24,6 +24,18 @@
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 
+#### UNIX/32V
+
+[SIMH](http://simh.trailing-edge.com/) V3.9-0ではうまく動かない。V3.8-1推奨。
+
+* http://simh.trailing-edge.com/sources/
+    * Windows用バイナリ: [simhv38-1-exe.zip](http://simh.trailing-edge.com/sources/simhv38-1-exe.zip)
+
+インストール手順は以下を参照
+
+* http://zazie.tom-yam.or.jp/starunix/
+* [Installing 32v on SIMH - Computer History Wiki](http://gunkies.org/wiki/Installing_32v_on_SIMH)
+
 ## サンプル実装
 
 #### Brainf*ck
@@ -37,6 +49,7 @@
 * https://bitbucket.org/7shi/vax/src/tip/src/vax/Main.java
 * https://gist.github.com/kusabanachi/40795cbed60f65151739
 * https://github.com/hiro4669/ve3
+* https://github.com/kanorimon/vax
 
 #### VAX Hello World
 
