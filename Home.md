@@ -26,6 +26,8 @@
 
 #### UNIX/32V
 
+* ソース: http://minnie.tuhs.org/cgi-bin/utree.pl?file=32V
+
 [SIMH](http://simh.trailing-edge.com/) V3.9-0ではうまく動かない（[参照](https://twitter.com/7shi/status/661512014733250560)）。V3.8-1推奨。
 
 * http://simh.trailing-edge.com/sources/
