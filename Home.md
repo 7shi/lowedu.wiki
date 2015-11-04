@@ -67,6 +67,6 @@
 ## 関連情報
 
 * [NetBSD/vax 6.1.5 on simh emulating VAX 11/780](http://dmesgd.nycbug.org/index.cgi?action=dmesgd&do=view&id=2841)
-    * vmb.exeについて（[参考](https://twitter.com/tsutsuii/status/660544812467122176)）
+    * [vmb.exeについて](https://twitter.com/tsutsuii/status/660544812467122176)
 * [NetBSD/vax 7.0 on simh emulating MicroVAX 3900](http://dmesgd.nycbug.org/index.cgi?action=dmesgd&do=view&id=2842)
     * gccが落ちる（[参考1](https://twitter.com/tsutsuii/status/660263719960600576)、[参考2](https://twitter.com/tsutsuii/status/660271693714227200)）
