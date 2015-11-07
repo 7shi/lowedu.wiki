@@ -73,9 +73,10 @@
 
 #### ローカルエコーをやめる
 
-ttyの挙動を変更するラッパースクリプト
+ttyの挙動を変更するラッパースクリプト。
 
-```noecho
+/usr/local/bin/noecho
+```sh
 #!/bin/sh
 stty cbreak raw -echo min 0
 $@
