@@ -23,6 +23,7 @@
 * [PDP-11の学習資料](https://bitbucket.org/7shi/ikebin/wiki/pdp11) ← VAX化したい
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
+* [ローカルエコーをやめる](noecho)
 
 #### UNIX/32V
 
@@ -70,15 +71,3 @@
     * [vmb.exeについて](https://twitter.com/tsutsuii/status/660544812467122176)
 * [NetBSD/vax 7.0 on simh emulating MicroVAX 3900](http://dmesgd.nycbug.org/index.cgi?action=dmesgd&do=view&id=2842)
     * gccが落ちる（[参考1](https://twitter.com/tsutsuii/status/660263719960600576)、[参考2](https://twitter.com/tsutsuii/status/660271693714227200)）
-
-#### ローカルエコーをやめる
-
-ttyの挙動を変更するラッパースクリプト。
-
-/usr/local/bin/noecho
-```sh
-#!/bin/sh
-stty cbreak raw -echo min 0
-$@
-stty cooked echo
-```
