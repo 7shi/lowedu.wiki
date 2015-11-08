@@ -51,6 +51,7 @@
 * http://7shi.bitbucket.org/brainfuck/
 * https://gist.github.com/7shi/5080872
 * https://github.com/quwahara/VisualBrainfuckJs
+* https://gist.github.com/hitsuji71gth/0f7d185569cfc9373c20
 
 #### VAX 逆アセンブラ
 
