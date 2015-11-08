@@ -30,7 +30,7 @@
 
 ソース: http://minnie.tuhs.org/cgi-bin/utree.pl?file=32V
 
-[SIMH](http://simh.trailing-edge.com/) V3.9-0ではうまく動かない（[参照](https://twitter.com/7shi/status/661512014733250560)）。V3.8-1推奨。
+[SIMH](http://simh.trailing-edge.com/) V3.9-0ではうまく動かない（[参照](https://twitter.com/7shi/status/661512014733250560)）。V3.8-1推奨。Macでは`-O2`を外す。
 
 * http://simh.trailing-edge.com/sources/
     * ソース: [simhv38-1.zip](http://simh.trailing-edge.com/sources/simhv38-1.zip)
