@@ -24,6 +24,7 @@
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 * [ローカルエコーをやめる](noecho)
+* [ファイルシステムの読み込み](http://d.hatena.ne.jp/n7shi/20101204)
 
 #### UNIX/32V
 
