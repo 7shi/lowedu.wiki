@@ -20,7 +20,7 @@
 
 ## 関連記事
 
-* [PDP-11の学習資料](https://bitbucket.org/7shi/ikebin/wiki/pdp11) ← VAX化したい
+* [PDP-11による機械語入門](http://qiita.com/7shi/items/86724696518df3a174dc) ← VAX化したい
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 * [ローカルエコーをやめる](noecho)
