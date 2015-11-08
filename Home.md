@@ -50,7 +50,8 @@
 
 * http://7shi.bitbucket.org/brainfuck/
 * https://gist.github.com/7shi/5080872
-* https://github.com/quwahara/VisualBrainfuckJs - BrowserでStep実行できる
+* https://github.com/quwahara/VisualBrainfuckJs - BrowserでStep実行できます
+* https://github.com/quwahara/Brainfuck/tree/visual - Command Lineで実行状況をアニメーションします
 * https://gist.github.com/hitsuji71gth/0f7d185569cfc9373c20
 
 #### VAX 逆アセンブラ
