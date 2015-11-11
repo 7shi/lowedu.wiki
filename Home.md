@@ -17,6 +17,7 @@
 * VAXのインタプリタを作るための素材
 * PDP-11教材のVAX化
 * 当時のコンパイラをネイティブで動かす
+* ディスクイメージからファイルを取り出す
 
 ## 関連記事
 
@@ -25,6 +26,7 @@
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 * [ローカルエコーをやめる](noecho)
 * [ファイルシステムの読み込み](http://d.hatena.ne.jp/n7shi/20101204)
+* [MacでのCross-Compiler環境構築手順など](http://quwahara.hatenablog.com/entry/2015/11/09/125128)
 
 #### UNIX/32V
 
@@ -78,4 +80,4 @@
 
 ## 雑記
 
-http://quwahara.hatenablog.com/entry/2015/11/09/125128 - Blog,MacでのCross-Compiler環境構築手順など
+関連記事に移しました。
