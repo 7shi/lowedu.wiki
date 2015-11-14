@@ -21,10 +21,16 @@
 
 ## 関連記事
 
+* [ローカルエコーをやめる](noecho)
+
+#### PDP-11
+
 * [PDP-11による機械語入門](http://qiita.com/7shi/items/86724696518df3a174dc) ← VAX化したい
+
+#### VAX
+
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
-* [ローカルエコーをやめる](noecho)
 * [MacでのCross-Compiler環境構築手順など](http://quwahara.hatenablog.com/entry/2015/11/09/125128)
 * [VAXの命令表](https://onedrive.live.com/redir?resid=FB45E1F8CE8B532E!9521&authkey=!AGjQl3AwUPZAKbQ&ithint=file%2cxlsx)
 
