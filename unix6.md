@@ -8,6 +8,10 @@
 
 ※ `sh`を改造して`cd`をサポートする内容などが割愛されています。
 
+作成済みのディスクイメージを配布しています。Windowsでは同梱のSIMHですぐに試せます。
+
+* [unixv6-simh.zip](https://onedrive.live.com/redir?resid=FB45E1F8CE8B532E!14660&authkey=!AFlDVtuxbpev8g8&ithint=file%2czip)
+
 ----
 
 This is a guide to installing UNIX sixth edition in the simh pdp-11 emulator.
