@@ -27,6 +27,7 @@
 * [ローカルエコーをやめる](noecho)
 * [ファイルシステムの読み込み](http://d.hatena.ne.jp/n7shi/20101204) ([V6FS-20151112.zip](https://bitbucket.org/7shi/v6fs/downloads))
 * [MacでのCross-Compiler環境構築手順など](http://quwahara.hatenablog.com/entry/2015/11/09/125128)
+* [UNIX V6 インストールガイド](unix6)
 
 #### UNIX/32V
 
