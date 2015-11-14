@@ -36,7 +36,7 @@
 
 #### UNIX V6
 
-* [ファイルシステムの読み込み](http://d.hatena.ne.jp/n7shi/20101204) ([V6FS-20151112.zip](https://bitbucket.org/7shi/v6fs/downloads))
+* [UNIX V6 File System Viewer](https://bitbucket.org/7shi/v6fs/wiki/Home) （[技術解説](http://d.hatena.ne.jp/n7shi/20101204)）
 * [UNIX V6 インストールガイド](unix6)
 
 #### UNIX/32V
