@@ -12,6 +12,10 @@
 
 * [unixv6-simh.zip](https://onedrive.live.com/redir?resid=FB45E1F8CE8B532E!14660&authkey=!AFlDVtuxbpev8g8&ithint=file%2czip)
 
+関連するブログの記事です。
+
+* [@oraccha](https://twitter.com/oraccha): [UNIX v6 on simh - Plan9日記](http://d.hatena.ne.jp/oraccha/20101101/1288582382) 2010.11.01
+
 ----
 
 This is a guide to installing UNIX sixth edition in the simh pdp-11 emulator.
