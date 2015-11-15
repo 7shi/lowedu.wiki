@@ -33,6 +33,7 @@
 * [UNIX/32VによるVAX事始め](http://qiita.com/7shi/items/85c4a43a07152c4322d5)
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 * [MacでのCross-Compiler環境構築手順など](http://quwahara.hatenablog.com/entry/2015/11/09/125128)
+* [32Vのイメージディスクからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
 
 #### UNIX V6
 
