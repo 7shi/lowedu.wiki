@@ -1,3 +1,5 @@
+UNIX V7を32bit化してVAXに移植したもの。
+
 ## ソース
 
 http://minnie.tuhs.org/cgi-bin/utree.pl?file=32V
