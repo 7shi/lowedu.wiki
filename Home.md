@@ -22,7 +22,7 @@
 
 #### 着手済
 
-* ディスクイメージからファイルを取り出す
+* [32Vのイメージディスクからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
 
 ## 関連記事
 
@@ -47,7 +47,6 @@
 #### UNIX/32V
 
 * [UNIX/32V インストールガイド](unix32v)
-* [32Vのイメージディスクからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
 
 ## サンプル実装
 
