@@ -54,8 +54,8 @@
 
 * http://7shi.bitbucket.org/brainfuck/
 * https://gist.github.com/7shi/5080872
-* https://github.com/quwahara/VisualBrainfuckJs - BrowserでStep実行できます
-* https://github.com/quwahara/Brainfuck/tree/visual - Command Lineで実行状況をアニメーションします
+* [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
+* [Command Lineで実行状況をアニメーション](https://github.com/quwahara/Brainfuck/tree/visual)
 * https://gist.github.com/hitsuji71gth/0f7d185569cfc9373c20
 
 #### VAX 逆アセンブラ
@@ -78,7 +78,3 @@
     * [vmb.exeについて](https://twitter.com/tsutsuii/status/660544812467122176)
 * [NetBSD/vax 7.0 on simh emulating MicroVAX 3900](http://dmesgd.nycbug.org/index.cgi?action=dmesgd&do=view&id=2842)
     * gccが落ちる（[参考1](https://twitter.com/tsutsuii/status/660263719960600576)、[参考2](https://twitter.com/tsutsuii/status/660271693714227200)）
-
-## 雑記
-
-関連記事に移しました。
