@@ -32,6 +32,7 @@
 ## 関連記事
 
 * [ローカルエコーをやめる](noecho)
+* [Ancient UNIXのcrt0.sを読む](http://qiita.com/7shi/items/71532036c53d321a2b17)
 
 #### PDP-11
 
