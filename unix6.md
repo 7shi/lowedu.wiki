@@ -15,8 +15,6 @@
 関連する記事です。
 
 * [@oraccha](https://twitter.com/oraccha): [UNIX v6 on simh - Plan9日記](http://d.hatena.ne.jp/oraccha/20101101/1288582382) 2010.11.01
-* [Voila, voila :: V6 Unix on SIMH](http://gitter.matrix.jp/simh-for-unix/v6-unix-on-simh/)
-* [Installing Unix v6 (PDP-11) on SIMH](http://gunkies.org/wiki/Installing_Unix_v6_%28PDP-11%29_on_SIMH) 2010.11.15
 
 ----
 
