@@ -53,6 +53,10 @@
 * [Voila, voila :: V6 Unix on SIMH](http://gitter.matrix.jp/simh-for-unix/v6-unix-on-simh/)
 * [Installing Unix v6 (PDP-11) on SIMH](http://gunkies.org/wiki/Installing_Unix_v6_%28PDP-11%29_on_SIMH)
 
+#### UNIX V7
+
+* [V7カーネルをクロスビルドするためのMakefile](https://bitbucket.org/snippets/7shi/6L8EM)
+
 #### UNIX/32V
 
 * [UNIX/32V インストールガイド](unix32v)
