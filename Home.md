@@ -49,6 +49,9 @@
 
 * [UNIX V6 インストールガイド](unix6)
 * [UNIX V6 File System Viewer](https://bitbucket.org/7shi/v6fs/wiki/Home) （[技術解説](http://d.hatena.ne.jp/n7shi/20101204)）
+* [2238 Club](http://www.tom-yam.or.jp/2238/)
+* [Voila, voila :: V6 Unix on SIMH](http://gitter.matrix.jp/simh-for-unix/v6-unix-on-simh/)
+* [Installing Unix v6 (PDP-11) on SIMH](http://gunkies.org/wiki/Installing_Unix_v6_%28PDP-11%29_on_SIMH) 2010.11.15
 
 #### UNIX/32V
 
