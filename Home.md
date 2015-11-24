@@ -24,7 +24,7 @@
 
 * VAXのインタプリタを作る
 * [32Vのイメージディスクからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
-
+* [32Vのイメージディスクを見るGUI](https://github.com/hiro4669/VFSViewer)
 #### 完了
 
 * VAXの逆アセンブラを作る（シンボル対応など改善の余地はあり）
