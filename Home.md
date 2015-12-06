@@ -53,6 +53,7 @@
 * [2238 Club](http://www.tom-yam.or.jp/2238/)
 * [Voila, voila :: V6 Unix on SIMH](http://gitter.matrix.jp/simh-for-unix/v6-unix-on-simh/)
 * [hhw 2010](http://space.geocities.jp/hamesspam/hhwA/index.html) - V6やVAXについてコアな記事がある
+* [Decuser's Blogspace: Installing and Using Research Unix Version 6 in SimH PDP-11/40 Emulator](http://decuser.blogspot.jp/2015/11/installing-and-using-research-unix.html)
 * [Installing Unix v6 (PDP-11) on SIMH](http://gunkies.org/wiki/Installing_Unix_v6_%28PDP-11%29_on_SIMH)
 
 #### UNIX V7
