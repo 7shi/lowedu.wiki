@@ -38,6 +38,7 @@
 #### PDP-11
 
 * [PDP-11による機械語入門](http://qiita.com/7shi/items/86724696518df3a174dc) ← VAX化したい
+* [PDP-11エミュレータ実装への道](http://togetter.com/li/909733)
 
 #### VAX
 
