@@ -43,13 +43,14 @@ args2: .long 1, 0
 >dd if=a.out of=1.text bs=1 skip=32 count=24.
 
 これをhexdump, objdumpした結果は以下のとおり
-
-pine:test hiroaki$ hexdump -C 1.text
+```
+$ hexdump -C 1.text
 00000000  00 00 fb 00 ef 09 00 00  00 d0 8f 00 02 00 00 5c  |...............\|
 00000010  bc 01 00 00 dd 01 04 00                           |........|
 00000018
-
-pine:test hiroaki$ /usr/core/vax-elf/bin/vax-netbsdelf-objdump -b binary -m vax -D 1.text
+```
+```
+$ /usr/core/vax-elf/bin/vax-netbsdelf-objdump -b binary -m vax -D 1.text
 
 1.text:     file format binary
 Disassembly of section .data:
@@ -66,18 +67,21 @@ Disassembly of section .data:
   13:    00              halt
   14:    dd 01           pushl $0x1
   16:    04              ret
-
+```
 ここで，callsに与える引数が0だと，後からメモリの中を見るときにわからなくなるので(デフォルトが0だから)，都合が悪い.
 よって，また，エントリーマスクの影響も調べたいので，バイナリエディタで少しだけ書き換える
 
 改変後
- pine:test hiroaki$ hexdump -C 1.text
+$ hexdump -C 1.text
+```
 00000000  00 00 fb 01 ef 09 00 00  00 d0 8f 00 02 00 00 5c  |...............\|
 00000010  bc 01 00 c0 dd 01 04 00                           |........|
 00000018
+```
 
 具体的には，0x3バイト目を0から1に(callsの引数)，0x13を0xc0にした．
 これをディスアセンブルすると
+```
 -------------------------------------------------------
 test:     file format binary
 Disassembly of section .data:
@@ -94,6 +98,7 @@ Disassembly of section .data:
   13:    c0 dd 01 04     addl2 *0x401(fp),$0x0
   17:    00
 -------------------------------------------------------
+```
 このようになり，エントリマスクのところのせいで結果がおかしくなるが，これはobjdumpのせいなので
 問題ない．
 
