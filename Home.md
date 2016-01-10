@@ -51,6 +51,12 @@
 * [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/4515/4515pro.html)
 * [Call命令のスタック図](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/5843/5843pro_002.html#4512_stack_frame)
 
+浜田直樹氏（[@xylnao11](https://twitter.com/xylnao11)）によるVAXやUNIX/32Vのスライドや記事です。
+
+* [UNIX/32v on SIMH 接触編](http://www.slideshare.net/xylnao/unix32v)（[動画](http://www.youtube.com/watch?v=7ebzB96IKWE#t=3h19m00s)） 2010.2.23
+* [UNIX/32V on SIMH 発動編](http://www.slideshare.net/xylnao/unix32-v-20100508) 2010.5.8
+* [Dennis M. Ritchieのこと](http://www.tom-yam.or.jp/2238/annex2.html) 2011.12.17
+
 #### UNIX V6
 
 * [UNIX V6 インストールガイド](unix6)
