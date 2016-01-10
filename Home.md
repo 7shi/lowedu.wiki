@@ -47,6 +47,9 @@
 * [VAXの機械語を総当たり調査](http://qiita.com/7shi/items/7b24ed23fcbea08c3615)
 * [MacでのCross-Compiler環境構築手順など](http://quwahara.hatenablog.com/entry/2015/11/09/125128)
 * [callsの挙動を調べた](calls)
+* [VAX開発への路を辿る1-4 (VAX読み物)](http://www.jsces.org/Issue/backnumber/default_003.html)
+* [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/4515/4515pro.html)
+* [Call命令のスタック図](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/5843/5843pro_002.html#4512_stack_frame)
 
 #### UNIX V6
 
@@ -98,3 +101,6 @@
 * https://gist.github.com/kusabanachi/1638f5dc5fb93d420067
 * https://gist.github.com/kusabanachi/0763408e4397b73036ca
 * https://gist.github.com/7shi/4c05ba4335eba3876834
+
+#### VAX インタプリタ
+* https://github.com/kusabanachi/VaxInterpreter
