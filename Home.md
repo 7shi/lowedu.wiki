@@ -14,7 +14,7 @@
 #### 未着手
 
 * オリエンテーション
-* Brainf*ckの分かりやすい補助教材
+* Brainf*ckの分かりやすい補助教材 [Brainf*ck Guide](brainfuck-guide)
 * VAXの逆アセンブラを作る手順
 * VAXのインタプリタを作るための素材
 * PDP-11教材のVAX化
