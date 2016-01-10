@@ -14,7 +14,6 @@
 #### 未着手
 
 * オリエンテーション
-* Brainf*ckの分かりやすい補助教材 [Brainf*ck Guide](brainfuck-guide)
 * VAXの逆アセンブラを作る手順
 * VAXのインタプリタを作るための素材
 * PDP-11教材のVAX化
@@ -24,6 +23,8 @@
 
 * VAXのインタプリタを作る
 * [32Vのイメージディスクからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
+* Brain*uckに関する文書 → 書いてみた [Brain*uck実装案内](brainfuck-guide)
+* Brainf*ckの分かりやすい補助教材 → [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
 * [32Vのイメージディスクを見るGUI](https://github.com/hiro4669/VFSViewer)
 
 #### 完了
