@@ -22,8 +22,8 @@
 #### 着手済
 
 * VAXのインタプリタを作る
-* [32Vのイメージディスクからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
-* [32Vのイメージディスクを見るGUI](https://github.com/hiro4669/VFSViewer)
+* [32Vのディスクイメージからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
+* [32Vのディスクイメージを見るGUI](https://github.com/hiro4669/VFSViewer)
 * Brain*uckに関する文書 → 書いてみた [Brain*uck実装案内](brainfuck-implementation-guide)
 * Brainf*ckの分かりやすい補助教材 → [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
 * [VAXインタプリタのディストリビューション](https://bitbucket.org/7shi/vaxrun)
