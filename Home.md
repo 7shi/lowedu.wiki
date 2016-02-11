@@ -112,4 +112,4 @@
 * https://gist.github.com/7shi/4c05ba4335eba3876834
 
 #### VAX インタプリタ
-* https://github.com/kusabanachi/VaxInterpreter
+* https://github.com/kusabanachi/VaxInterpreter ([パッチ](https://gist.github.com/7shi/0f4721fc510087c8458d))
