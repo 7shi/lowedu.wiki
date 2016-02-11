@@ -27,6 +27,7 @@
 * Brain*uckに関する文書 → 書いてみた [Brain*uck実装案内](brainfuck-implementation-guide)
 * Brainf*ckの分かりやすい補助教材 → [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
 * [VAXインタプリタのディストリビューション](https://bitbucket.org/7shi/vaxrun)
+* [VAXの機械語教材（叩き台）](vaxintro)
 
 #### 完了
 
