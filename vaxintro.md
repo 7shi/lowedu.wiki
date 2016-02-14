@@ -377,3 +377,496 @@ mem.set(dataData, textSize)
 【問2-2:1時間】バイナリを実行してください。（`vaxrun a.out` 相当）
 
 ※ 以後、問2-2で作ったものを**インタプリタ**と呼びます。
+
+# 少しずつ拡張
+
+先ほど作った小さなバイナリを少しずつ拡張していきます。
+
+## 数値をメモリに書き込む
+
+メモリを操作して出力する文字列を変更します。
+
+write-1.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# r1 = hello;
+# *(uint32_t *)r1 = 'H'|'E'<<8|'L'<<16|'L'<<24;
+movl $hello, r1
+movl $'H|'E<8|'L<16|'L<24, (r1)
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-1 write-1.s
+$ vaxrun write-1
+hello
+HELLo
+```
+
+`-o`で出力ファイル名を指定しています。
+
+### 練習
+
+【問3-1:5分】逆アセンブラを対応させてください。
+
+【問3-2:10分】インタプリタを対応させてください。
+
+## ディスプレースメント
+
+相対アドレス指定によるメモリ操作を行います。
+
+write-2.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# r1 = hello;
+# *(uint32_t *)(r1 + 1) = 'E'|'L'<<8|'L'<<16|'O'<<24;
+movl $hello, r1
+movl $'E|'L<8|'L<16|'O<24, 1(r1)
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-2 write-2.s
+$ vaxrun write-2
+hello
+hELLO
+```
+
+`1(r1)` の `1` は `r1` に対する差分を表します。この差分を**ディスプレースメント**と呼びます。
+
+意味的には `(r1+1)` です。（この構文はエラーになります）
+
+### 練習
+
+【問4-1:5分】逆アセンブラを対応させてください。
+
+【問4-2:10分】インタプリタを対応させてください。
+
+## movb/movw
+
+1文字や2文字の書き替えを行います。
+
+write-3.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# r1 = hello;
+# *(uint8_t *)r1 = 'H';
+movl $hello, r1
+movb $'H, (r1)
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# r1 = hello;
+# *(uint16_t *)(r1 + 2) = 'L'|'L'<<8;
+movl $hello, r1
+movw $'L|'L<8, 2(r1)
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-3 write-3.s
+$ vaxrun write-3
+hello
+Hello
+HeLLo
+```
+
+`movb` は `byte` 版、`movw` は `word` 版です。
+
+### 練習
+
+【問5-1:5分】逆アセンブラを対応させてください。
+
+【問5-2:10分】インタプリタを対応させてください。
+
+## レジスタの値をメモリに書き込む
+
+数値をいったんレジスタに入れてからメモリに書き込みます。
+
+write-4.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# r1 = hello;
+# r0 = 'H'|'E'<<8|'L'<<16|'L'<<24;
+# *(uint32_t *)r1 = r0;
+movl $hello, r1
+movl $'H|'E<8|'L<16|'L<24, r0
+movl r0, (r1)
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-4 write-4.s
+$ vaxrun write-4
+hello
+HELLo
+```
+
+### 練習
+
+【問6-1:5分】逆アセンブラを対応させてください。
+
+【問6-2:15分】インタプリタを対応させてください。
+
+## バイト命令
+
+レジスタを `movb` 命令のソースに使うと、下位の値だけが使われます。
+
+write-5.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# r1 = hello;
+# r0 = 'H'|'E'<<8
+# *(uint8_t *)r1 = r0;
+movl $hello, r1
+movl $'H|'E<8, r0
+movb r0, (r1)
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-5 write-5.s
+$ vaxrun write-5
+hello
+Hello
+```
+
+### 練習
+
+【問7-1:10分】逆アセンブラを対応させてください。
+
+【問7-2:20分】インタプリタを対応させてください。
+
+## アドレスを直接指定
+
+今までメモリは `r1` レジスタ経由でアクセスしていました（これを**間接参照**と呼びます）。アドレスを直接指定でアクセスすることも可能です（これを**直接参照**と呼びます）。
+
+write-6.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# *(uint32_t *)hello = 'H'|'E'<<8|'L'<<16|'L'<<24;
+movl $'H|'E<8|'L<16|'L<24, hello
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# *(uint8_t *)(hello + 4) = 'O';
+movb $'O, hello + 4
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-6 write-6.s
+$ vaxrun write-6
+hello
+HELLo
+HELLO
+```
+
+### 相対アドレス
+
+逆アセンブル結果から直接参照の該当箇所を抜き出します。
+
+```text
+0000000b: d0 8f 48 45 4c 4c ef 02  movl $0x4c4c4548,0x218
+00000013: 02 00 00
+```
+
+要素に分解すると、アドレスが直接含まれていないことが分かります。
+
+```text
+0000000b: d0              # movl
+0000000c: 8f 48 45 4c 4c  # $0x4c4c4548
+00000011: ef 02 02 00 00  # 0x218
+```
+
+`0x202`→`0x218`となるのは、次の命令を基点とする相対アドレスだからです。
+
+* `0x16`（基点） + `0x202`（相対アドレス） = `0x218`（絶対アドレス）
+
+### 練習
+
+【問8-1:5分】逆アセンブラを対応させてください。
+
+【問8-2:10分】インタプリタを対応させてください。
+
+## 引き算
+
+引き算により小文字から大文字へ変換します。
+
+write-7.s
+```text
+.word 0
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# *(uint32_t *)hello -= 0x20202020;
+subl2 $0x20202020, hello
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# *(uint8_t *)(hello + 4) -= 0x20;
+subb2 $0x20, hello + 4
+
+# write(1, hello, 6);
+movl $args1, ap
+chmk $4
+
+
+# exit(0);
+movl $args2, ap
+chmk $1
+
+
+.data
+args1: .long 3, 1, hello, 6
+args2: .long 1, 0
+hello: .byte 'h, 'e, 'l, 'l, 'o, 10
+```
+実行結果
+```text
+$ vaxas -o write-7 write-7.s
+$ vaxrun write-7
+hello
+HELLo
+HELLO
+```
+
+`subl2`や`subb2`の`2`は引数の数です。引数が3つの`subl3`と名前で区別しています。
+
+### 練習
+
+【問9-1:5分】逆アセンブラを対応させてください。
+
+【問9-2:15分】インタプリタを対応させてください。
+
+# 仕様書
+
+今まで推測していた仕様を仕様書で確認してください。
+
+* [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/4515/4515pro.html)
+
+# テストコード集
+
+自作インタプリタで順番に動作させてください。
+
+1.c
+```
+int main() {
+    write(1, "hello\n", 6);
+    return 0;
+}
+```
+
+2.c
+```
+#include <stdio.h>
+
+int main() {
+    putchar('a');
+    return 0;
+}
+```
+
+3.c
+```
+#include <stdio.h>
+
+int main() {
+    printf("hello\n");
+    return 0;
+}
+```
+
+4.c
+```
+#include <stdio.h>
+
+int main() {
+    int a = 1234;
+    printf("a=%d\n", a);
+    return 0;
+}
+```
+
+5.c
+```
+#include <stdio.h>
+
+int main(argc, argv)
+    int argc;
+    char *argv[];
+{
+    int i;
+    for (i = 0; i < argc; ++i) {
+        printf("argv[%d]=%s\n", i, argv[i]);
+    }
+    return 0;
+}
+```
+
+## nm
+
+既存のコマンドを自作インタプリタで動かしてみましょう。
+
+```text
+# nm a.out
+```
+
+## cc
+
+ccは内部で色々なものを呼んでいます。これらを自作インタプリタで順番に動かして、最終的にはccから一括で処理できることを目指してください。
+
+* `cc 1.c`
+    * `/lib/cpp 1.c /tmp/ctm4a`
+    * `/lib/ccom /tmp/ctm4a /tmp/ctm3a`
+    * `/bin/as -o 1.o /tmp/ctm3a`
+    * `/bin/ld -X /lib/crt0.o 1.o /lib/libc.a -l`
+
+自作インタプリタでccを読んでハローワールドのビルドを目指してください。
+
+## カーネルビルドへの道
+
+ハローワールドがビルドできたら、以下の順にカーネルビルドを目指してください。
+
+1. 他のテストコード（2.c～6.c）をビルドする
+2. 32Vカーネルをビルドする
+3. アセンブラをビルドする
+4. コンパイラをビルドする
+5. 3と4のセルフホスティングを確認する
+6. セルフホスティングしたツールでカーネルをコンパイルする
+
+ここまで出来れば、バイナリのトレース練習は終了です。
+
+次はUNIX/32Vそのものを動かすことに挑戦しましょう！
