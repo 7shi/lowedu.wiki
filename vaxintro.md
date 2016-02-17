@@ -19,6 +19,8 @@ WindowsではMSYS2が必要です。
 
 * [MSYS2でRicty Diminishedを使う設定など](http://qiita.com/7shi/items/894fdd849658880bf6c9) 2015.01.29
 
+**【議論】Mercurialにも触れた方が良いのでは (q) **
+
 READMEに従ってインタプリタ一式をインストールしてください。
 
 * https://bitbucket.org/7shi/vaxrun
@@ -52,7 +54,7 @@ $ file a.out
 a.out: a.out little-endian 32-bit pure executable not stripped
 ```
 
-> fileコマンドとその読み方の注釈が欲しい (q)
+**【議論】fileコマンドとその読み方の注釈が欲しい (q) **
 
 ## 実行
 
@@ -135,6 +137,8 @@ $ vaxrun -d a.out
 アドレス（最後の8桁16進数）が飛んでいることを確認してください: `00000028` → `0000003e`
 
 ## シンボル
+
+**【議論】あとでシンボルを消すために、シンボルの説明をここで始めている。その趣旨の説明が欲しいところ (q) **
 
 逆アセンブルのときに出て来たシンボルを一覧表示します。
 
