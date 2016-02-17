@@ -328,6 +328,7 @@ $ hd a.out
 実装例はJavaScript風の疑似コードで示します。
 
 **【議論】メモリマップの図が欲しい(q)**
+
 **【議論】JavaでのExampleがいいのでは、copyofrangeを使えば簡潔に書けるはず(q)**
 
 * ヘッダ＋text（命令）＋data
