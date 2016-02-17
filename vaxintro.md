@@ -1,4 +1,4 @@
-VAXとはPDP-11の後継となる32bitマシンです。UNIX V7をVAXに移植したUNIX/32Vがあります。バイナリを通してUNIXを学習します。
+VAXとはPDP-11の後継となる32bitマシンです。VAX用のOSには、UNIX V7をVAXに移植したUNIX/32Vがあります。バイナリを通してUNIXを学習します。
 
 この記事は以前開催していた[池袋バイナリ勉強会](http://connpass.com/series/182/)の初回編で教えていた内容をVAX向けに書き直したものです。
 
