@@ -52,6 +52,8 @@ $ file a.out
 a.out: a.out little-endian 32-bit pure executable not stripped
 ```
 
+> fileコマンドとその読み方の注釈が欲しい (q)
+
 ## 実行
 
 出力されたバイナリをインタプリタで実行します。
