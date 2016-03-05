@@ -37,10 +37,11 @@
 
 * [ローカルエコーをやめる](noecho)
 * [Ancient UNIXのcrt0.sを読む](http://qiita.com/7shi/items/71532036c53d321a2b17)
+* [アセンブリ言語のREPL](https://github.com/yrp604/rappel) - この発想はなかった
 
 #### PDP-11
 
-* [PDP-11による機械語入門](http://qiita.com/7shi/items/86724696518df3a174dc) ← VAX化したい
+* [PDP-11による機械語入門](http://qiita.com/7shi/items/86724696518df3a174dc)
 * [PDP-11エミュレータ実装への道](http://togetter.com/li/909733)
 
 #### VAX
