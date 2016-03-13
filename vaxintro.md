@@ -801,11 +801,12 @@ HELLO
 
 # テストコード集
 
+**【議論】callsの前にフラグ、条件分岐の例。フラグの説明はif文/for文でフラグの説明をする(k)**
+
 **【議論】calls/retの説明は必要（write/exitを使うときに）(k)**
 
 **【議論】write/exit/read/put/printf/fopen/fread/fwrite/fclose/fseekあたりはステップ＆ステップで面倒を見る(k)**
 
-**【議論】フラグの説明はif文/for文でフラグの説明をする(k)**
 
 自作インタプリタで順番に動作させてください。
 
