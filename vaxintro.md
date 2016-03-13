@@ -49,6 +49,8 @@ READMEに従ってインタプリタ一式をインストールしてくださ�
 
 * https://bitbucket.org/7shi/vaxrun
 
+**【報告】Install→UNIXの手順でOS Xでもできました (q)**
+
 ## コンパイル
 
 ハローワールドでテストします。
