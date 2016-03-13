@@ -799,9 +799,11 @@ HELLO
 
 * [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/4515/4515pro.html)
 
-**【議論】まずechoを動かす（ために必要な仕様を列挙するなどして面倒を見る）(k)**
-
 # テストコード集
+
+**【議論】write/exit/read/put/printf/fopen/fread/fwrite/fclose/fseekあたりはステップ＆ステップで面倒を見る(k)**
+
+**【議論】フラグの説明はif文/for文でフラグの説明をする(k)**
 
 自作インタプリタで順番に動作させてください。
 
@@ -866,7 +868,7 @@ int main(argc, argv)
 
 **【議論】F系の例がほしい (k)**
 
-**【議論】nmの前にsizeとかwcとかstrip(read/writeはある)とかcalを入れる(k)**
+**【議論】nmの前にsizeとかwcとかstripとかcalを入れる(k)**
 
 **【議論】odはnmよりも長いが例としてはよい(k)**
 
