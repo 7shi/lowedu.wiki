@@ -801,6 +801,8 @@ HELLO
 
 # テストコード集
 
+**【議論】calls/retの説明は必要（write/exitを使うときに）(k)**
+
 **【議論】write/exit/read/put/printf/fopen/fread/fwrite/fclose/fseekあたりはステップ＆ステップで面倒を見る(k)**
 
 **【議論】フラグの説明はif文/for文でフラグの説明をする(k)**
@@ -834,8 +836,6 @@ int main() {
     return 0;
 }
 ```
-
-**【議論】このあたりまではステップ＆ステップでしっかり面倒を見る。このあとは、各自で実装を進める(k)**
 
 4.c
 ```
