@@ -422,11 +422,11 @@ public class Brainfuck {
                 --memory[dataPointer];
                 break;
             case '.':
-                //  "-"はデータポインタが指す位置のデータを増やす
+                //  出力
                 System.out.print((char) memory[dataPointer]);
                 break;
             case ',':
-                //  "-"はデータポインタが指す位置のデータを増やす
+                //  入力
                 memory[dataPointer] = (byte) System.in.read();
                 break;
             case '[':
