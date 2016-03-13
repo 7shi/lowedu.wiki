@@ -797,6 +797,8 @@ HELLO
 
 * [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/4515/4515pro.html)
 
+**【議論】まずechoを動かす（ために必要な仕様を列挙するなどして面倒を見る）(k)**
+
 # テストコード集
 
 自作インタプリタで順番に動作させてください。
@@ -829,6 +831,8 @@ int main() {
 }
 ```
 
+**【議論】このあたりまではステップ＆ステップでしっかり面倒を見る。このあとは、各自で実装を進める(k)**
+
 4.c
 ```
 #include <stdio.h>
@@ -859,6 +863,10 @@ int main(argc, argv)
 **【議論】システムコールを直接叩くような例がほしい (k)**
 
 **【議論】F系の例がほしい (k)**
+
+**【議論】nmの前にsizeとかwcとかstrip(read/writeはある)とかcalを入れる(k)**
+
+**【議論】odはnmよりも長いが例としてはよい(k)**
 
 ## nm
 
