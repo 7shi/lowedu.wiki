@@ -804,14 +804,15 @@ HELLO
 
 # テストコード集
 
-**【議論】callsの前にフラグ、条件分岐の例。フラグの説明はif文/for文でフラグの説明をする(k)**
+**【議論】フラグ、ループの説明。BrainFuckでやったループを作り直す（ループでHを作り出す）のがわかりやすいのでは(k)**
 
-**【議論】フラグの説明はBrainFuckでやったループを作り直す（ループでHを作り出す）のがわかりやすいのでは(k)**
+**【議論】calls/retの説明（write/exitを使うときに）あたりはステップ＆ステップで面倒を見る(k)**
 
-**【議論】calls/retの説明は必要（write/exitを使うときに）(k)**
+**【議論】高等なC(write/exit/read/put/printf)、f系（fopen/fread/fwrite/fclose/fseek）はリファレンスを見て自分で作る(k)**
 
-**【議論】write/exit/read/put/printf/fopen/fread/fwrite/fclose/fseekあたりはステップ＆ステップで面倒を見る(k)**
+**【議論】echo/nm/stripが動かせるようにする(k)**
 
+**【議論】その後、アセンブラ⇒Cコンパイラ⇒カーネルビルド⇒sh⇒ls⇒パイプライン(k)**
 
 自作インタプリタで順番に動作させてください。
 
@@ -869,14 +870,6 @@ int main(argc, argv)
     return 0;
 }
 ```
-
-**【議論】システムコールを直接叩くような例がほしい (k)**
-
-**【議論】F系の例がほしい (k)**
-
-**【議論】nmの前にsizeとかwcとかstripとかcalを入れる(k)**
-
-**【議論】odはnmよりも長いが例としてはよい(k)**
 
 ## nm
 
