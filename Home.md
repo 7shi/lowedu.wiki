@@ -27,6 +27,8 @@
 1. 小さなバイナリ (k+n)
 1. BFと対比してフラグやループの説明 (つ)
 1. calls (ふ)
+    * スタック、スタックフレーム
+    * エントリマスク
 1. 簡単なCでシステムコールの説明など (ふ)
     * exit, open, read, write, close, creat, stat
     * f系: fopen, fread, fwrite, fclose, fseek
