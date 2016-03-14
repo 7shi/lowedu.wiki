@@ -11,27 +11,48 @@
 
 ## TODO
 
-#### 未着手
+* [VAXの機械語教材（叩き台）](vaxintro)
 
-* オリエンテーション
-* VAXの逆アセンブラを作る手順
-* VAXのインタプリタを作るための素材
-* PDP-11教材のVAX化
-* 当時のコンパイラをネイティブで動かす
+目標： 6月くらいに草稿完成、9月くらいまでに摺合せて仮完成
 
-#### 着手済
-
-* VAXのインタプリタを作る
-* [32Vのディスクイメージからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
-* [32Vのディスクイメージを見るGUI](https://github.com/hiro4669/VFSViewer)
-* Brain*uckに関する文書 → 書いてみた [Brain*uck実装案内](brainfuck-implementation-guide)
-* Brainf*ckの分かりやすい補助教材 → [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
-* [VAXインタプリタのディストリビューション](https://bitbucket.org/7shi/vaxrun)
-* [VAXの機械語教材（叩き台）](vaxintro) / Qiita版: [VAXによる機械語入門](http://qiita.com/7shi/items/e43e8ce0b1a2cadee2a3)
+1. はじめに (7)
+1. BF・ASCII (q)
+    * [Brain*uck実装案内](brainfuck-implementation-guide)
+1. ビット・バイトオーダーなど (7)
+    * 実地確認はPython
+    * Java特有のテクニックを紹介
+1. 小さなバイナリ (k+n)
+1. BFと対比してフラグやループの説明 (つ)
+1. calls (ふ)
+1. 簡単なCでシステムコールの説明など (ふ)
+    * exit, open, read, write, close, creat, stat
+    * f系: fopen, fread, fwrite, fclose, fseek
+    * sbrk
+    * access, chmod
+    * fork, exec, wait
+1. コマンドの動作確認 (ふ)
+    * cat, echo, yes, cal, nm, strip
+1. ツールチェイン (く)
+    * アセンブラ、プリプロセッサ、コンパイラ、リンカ
+    * カーネルビルド
+1. シェル
+    * ディレクトリのエミュレート: ls, pwd
+    * パイプ
+    * make
+1. 付録
+    * 命令リファレンス（必要最小限）
+    * システムコールリファレンス
 
 #### 完了
 
 * VAXの逆アセンブラを作る（シンボル対応など改善の余地はあり）
+* VAXのインタプリタを作る
+* PDP-11教材のVAX化: [VAXによる機械語入門](http://qiita.com/7shi/items/e43e8ce0b1a2cadee2a3)
+* 当時のコンパイラをネイティブで動かす
+* [VAXインタプリタのディストリビューション](https://bitbucket.org/7shi/vaxrun)
+* [32Vのディスクイメージからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
+* [32Vのディスクイメージを見るGUI](https://github.com/hiro4669/VFSViewer)
+* Brainf*ckの分かりやすい補助教材 → [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
 
 ## 関連記事
 
