@@ -19,7 +19,7 @@
 1. [はじめに](intro) (7)
 1. BF・ASCII (q)
     * [Brain*uck実装案内](brainfuck-implementation-guide)
-1. [ビット・バイトオーダーなど](intro-bin) (7) [元ネタ1](http://qiita.com/7shi/items/41d262ca11ea16d85abc), [元ネタ2](http://qiita.com/7shi/items/6887e7939c0168a0eb21)
+1. [ビット・バイトオーダーなど](intro-bin) (7) 元ネタ: [1](http://qiita.com/7shi/items/41d262ca11ea16d85abc), [2](http://qiita.com/7shi/items/6887e7939c0168a0eb21), [3](http://qiita.com/7shi/items/026839b2bc193dbfb0cb)
     * 実地確認はPython
     * 16進数、2進数
     * 符号
