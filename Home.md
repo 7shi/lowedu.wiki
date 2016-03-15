@@ -49,13 +49,13 @@
 
 ## 完了
 
-* VAXの逆アセンブラを作る（シンボル対応など改善の余地はあり）
-* VAXのインタプリタを作る
-* PDP-11教材のVAX化: [VAXによる機械語入門](http://qiita.com/7shi/items/e43e8ce0b1a2cadee2a3)
-* 当時のコンパイラをネイティブで動かす
 * [VAXインタプリタのディストリビューション](https://bitbucket.org/7shi/vaxrun)
-* [32Vのディスクイメージからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
-* [32Vのディスクイメージを見るGUI](https://github.com/hiro4669/VFSViewer)
+    * VAXの逆アセンブラを作る
+    * VAXのインタプリタを作る
+    * 当時のコンパイラをネイティブで動かす
+    * [32Vのディスクイメージからファイルを抜き出す](https://github.com/hiro4669/FileExtractor)
+    * [32Vのディスクイメージを見るGUI](https://github.com/hiro4669/VFSViewer)
+* PDP-11教材のVAX化: [VAXによる機械語入門](http://qiita.com/7shi/items/e43e8ce0b1a2cadee2a3)
 * Brainf*ckの分かりやすい補助教材 → [BrowserでStep実行](https://github.com/quwahara/VisualBrainfuckJs)
 
 ## 関連記事
