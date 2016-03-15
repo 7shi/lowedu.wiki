@@ -16,7 +16,7 @@
 
 ## 担当
 
-1. [はじめに](intro) @7shi
+1. [はじめに](intro) (7)
 1. BF・ASCII (q)
     * [Brain*uck実装案内](brainfuck-implementation-guide)
 1. [ビット・バイトオーダーなど](intro-bin) (7)
