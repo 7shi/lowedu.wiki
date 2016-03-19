@@ -32,6 +32,7 @@ chmk は割り込みを発生させる命令です。
 
 textセクションとdataセクションに分かれています。
 
+![C言語とファイルとメモリの関係図](https://dl.dropboxusercontent.com/u/70189406/c-f-m.png)
 
 
 write.s
