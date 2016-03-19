@@ -113,9 +113,14 @@ $ hexdump -C a.out
 
 **【要望】この段階でメモリダンプするツールが欲しい**
 
+
 ## アセンブリとバイナリの対応を見てみよう
 
 これで分析するための準備が整ったので、write.sとバイナリの対応を見ながらバイナリを分析していきましょう。
+
+### イメージ図
+
+![C言語とファイルとメモリの関係図](https://dl.dropboxusercontent.com/u/70189406/c-f-m.png)
 
 write.s
 ```text
@@ -233,9 +238,7 @@ movl $args2, ap
 chmk $1
 ```
 
-### イメージ図
 
-![C言語とファイルとメモリの関係図](https://dl.dropboxusercontent.com/u/70189406/c-f-m.png)
 
 
 ## 仕様を知ろう
