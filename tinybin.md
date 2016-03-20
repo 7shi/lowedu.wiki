@@ -259,6 +259,58 @@ $4とapに格納されている値を引数として、カーネルに対して�
 
 メモリマップの図。
 
+javaでの実装例
+```java
+public class FileDump {
+    public static void main(String[] args){
+    	/*
+    	 * a.outのファイルの構成
+    	 */
+    	//a.out
+    	byte[] aout = null;
+    	
+    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
+    	try {
+			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+        
+    	//headerのサイズ
+    	int headerSize = 32;
+    	//header(a.outの0byte～32byte)
+    	byte header[] = Arrays.copyOfRange(aout,0,headerSize);
+    	
+    	//textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
+    	int textSize = header[7] << 12 | header[6] << 8 | header[5] << 4 | header[4];
+    	//dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
+    	int dataSize = header[11] << 12 | header[10] << 8 | header[9] << 4 | header[8];
+    	
+    	//textセグメント(a.outの33byte+textセグメントのサイズ)
+    	byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
+    	//dataセグメント
+    	byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
+    	
+    	//出力
+    	System.out.printf("header:%s\n",Arrays.toString(header));
+    	System.out.printf("text:%s\n",Arrays.toString(text));
+    	System.out.printf("data:%s\n",Arrays.toString(data));
+    	
+    	/*
+    	 * a.outのメモリ配置
+    	 */
+    	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
+    	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
+    	
+    	byte mem[] = new byte[textSizeMem + dataSizeMem];
+    	System.arraycopy(text,0,mem,0,text.length);
+    	System.arraycopy(data,0,mem,textSizeMem,data.length);
+    	
+    	System.out.printf("mem:%s\n",Arrays.toString(mem));
+    }
+}
+```
+
 JavaでのExampleをのせる。copyofrangeを使う。
 
 ### システムコール
