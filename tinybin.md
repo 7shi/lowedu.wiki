@@ -311,7 +311,6 @@ public class FileDump {
 }
 ```
 
-JavaでのExampleをのせる。copyofrangeを使う。
 
 ### システムコール
 
