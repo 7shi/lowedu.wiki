@@ -202,97 +202,16 @@ args1: .long 3, 1, hello, 6
 
 ### エントリマスク
 
-write.s
-```text
-#-----------------------------
-# text セクション
-#-----------------------------
-.text
-
-# エントリマスク
-.word 0
-
-# write(1, hello, 6);
-movl $args1, ap
-chmk $4
-
-# exit(0);
-movl $args2, ap
-chmk $1
-
-#-----------------------------
-# data セクション
-#-----------------------------
-.data
-
-# ロングワード(1, ラベルhelloのアドレス, 6)
-args1: .long 3, 1, hello, 6
-
-# ロングワード(0)
-args2: .long 1, 0
-
-# バイト(0x68,0x65,0x6c,0x6c,0x6f,0x0a)
-hello: .byte 'h, 'e, 'l, 'l, 'o, 10
-
-#最終行は必ず改行する
-```
-
-逆アセンブル
-```text
-$ vaxdis a.out
-magic = 00000108, text  = 00000014, data   = 00000020, bss    = 00000000
-syms  = 00000000, entry = 00000000, trsize = 00000000, drsize = 00000000
-00000000: 00 00                    .word 0
-00000002: d0 8f 00 02 00 00 5c     movl $0x200,ap
-00000009: bc 04                    chmk $4
-0000000b: d0 8f 10 02 00 00 5c     movl $0x210,ap
-00000012: bc 01                    chmk $1
-```
-
-バイナリダンプ
-```text
-.text
-00000000  00 00 d0 8f 00 02 00 00  5c bc 04 d0 8f 10 02 00  ........\.......
-00000010  00 5c bc 01                                       .\..
-.data
-00000200  03 00 00 00 01 00 00 00  18 02 00 00 06 00 00 00  ................
-00000210  01 00 00 00 00 00 00 00  68 65 6c 6c 6f 0a 00 00  ........hello...
-```
-
+![エントリマスク](https://dl.dropboxusercontent.com/u/70189406/hikaku1.png)
 
 エントリマスクとは、プログラムの中で使用するレジスタの退避や、オーバーフローの許可等を指示するためのものです。（後で書きます）
 エントリマスクは、プログラムの先頭2byteを使います。
 
 今回は、00 00なので……。（説明を書く）
 
-### movl $args1, ap;
+### movl $args1, ap
 
-write.s
-```text
-movl $args1, ap
-```
-
-逆アセンブル
-```text
-$ vaxdis a.out
-magic = 00000108, text  = 00000014, data   = 00000020, bss    = 00000000
-syms  = 00000000, entry = 00000000, trsize = 00000000, drsize = 00000000
-00000000: 00 00                    .word 0
-00000002: d0 8f 00 02 00 00 5c     movl $0x200,ap
-00000009: bc 04                    chmk $4
-0000000b: d0 8f 10 02 00 00 5c     movl $0x210,ap
-00000012: bc 01                    chmk $1
-```
-
-バイナリダンプ
-```text
-.text
-00000000  00 00 d0 8f 00 02 00 00  5c bc 04 d0 8f 10 02 00  ........\.......
-00000010  00 5c bc 01                                       .\..
-.data
-00000200  03 00 00 00 01 00 00 00  18 02 00 00 06 00 00 00  ................
-00000210  01 00 00 00 00 00 00 00  68 65 6c 6c 6f 0a 00 00  ........hello...
-```
+![movl $args1, ap](https://dl.dropboxusercontent.com/u/70189406/hikaku2_1.png)
 
 movl は前から後ろに代入します: movl $args1, ap ⇒ ap = args1をあらわします。
 ap はレジスタと呼ばれます。変数のようなものです。
@@ -319,20 +238,22 @@ args1: .long 3, 1, hello, 6
 hello: .byte 'h, 'e, 'l, 'l, 'o, 10
 ```
 
+### chmk $4
+
+![chmk $4](https://dl.dropboxusercontent.com/u/70189406/hikaku2_2.png)
+
 次に、chmk は割り込みを発生させる命令です。
 $4とapに格納されている値を引数として、カーネルに対して割り込みをかけることで、システムコールを行います。
 
 つまり、この2つのアセンブリの命令は、C言語のwrite(1, hello, 6);に対応しています。
 
-### exit(0);
+### movl $args2, ap
 
-```text
-# exit(0);
-movl $args2, ap
-chmk $1
-```
+![movl $args2, ap](https://dl.dropboxusercontent.com/u/70189406/hikaku3_1.png)
 
+### chmk, $0
 
+![chmk, $0](https://dl.dropboxusercontent.com/u/70189406/hikaku3_2.png)
 
 
 ## 仕様を知ろう
