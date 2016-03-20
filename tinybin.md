@@ -292,9 +292,9 @@ public class FileDump {
     	byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
     	
     	//出力
-    	System.out.printf("header:%s\n",Arrays.toString(header));
-    	System.out.printf("text:%s\n",Arrays.toString(text));
-    	System.out.printf("data:%s\n",Arrays.toString(data));
+    	print(header);
+    	print(text);
+    	print(data);
     	
     	/*
     	 * a.outのメモリ配置
