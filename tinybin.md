@@ -299,14 +299,31 @@ public class FileDump {
     	/*
     	 * a.outのメモリ配置
     	 */
+    	//メモリ上のtextセグメントのサイズ
     	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
+    	//メモリ上のdataセグメントのサイズ
     	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
     	
+    	//メモリ
     	byte mem[] = new byte[textSizeMem + dataSizeMem];
+    	//a.outのtextセグメントをメモリに格納する
     	System.arraycopy(text,0,mem,0,text.length);
+    	//a.outのdataセグメントをメモリに格納する
     	System.arraycopy(data,0,mem,textSizeMem,data.length);
-    	
-    	System.out.printf("mem:%s\n",Arrays.toString(mem));
+
+    	//出力
+    	print(mem);
+    }
+
+    /*
+     * 出力用関数
+     */
+    public static void print(byte[] b){
+    	for(int i=0;i<b.length;i++){
+   	    	if(i%16 == 0) System.out.print("\n");
+   	    	System.out.printf("%02x ",b[i]);
+    	}
+    	System.out.print("\n");
     }
 }
 ```
