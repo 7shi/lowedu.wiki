@@ -257,7 +257,8 @@ $4とapに格納されている値を引数として、カーネルに対して�
 
 ### VAXのバイナリの仕様
 
-メモリマップの図。
+VAXは以下のようにメモリ上にマップされます。
+![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
 
 javaでの実装例
 ```java
