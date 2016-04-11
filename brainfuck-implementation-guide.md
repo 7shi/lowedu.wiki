@@ -79,7 +79,7 @@ rはデータの操作対象となる位置を指します。
 ```
 
 まとめると、Brainfuckのアーキテクチャには、4つの構成要素がありました。
-プログラム領域（prg）、メモリ（mem)、プログラムカウンタ（pc）、レジスタ（r）です。
+プログラム領域（text）、メモリ（mem)、プログラムカウンタ（pc）、レジスタ（r）です。
 括弧の中は次の実装での変数名に対応します。
 
 ## Brainfuckのアーキテクチャを実装してみる
@@ -90,7 +90,7 @@ rはデータの操作対象となる位置を指します。
 ```java
 //  アーキテクチャ
 int pc;
-String prg;
+String text;
 int r;
 byte[] mem;
 ```
@@ -114,10 +114,10 @@ Brainfuckを計算機とするならば、電源を入れた直後の状態に�
 アーキテクチャの整理で、Brainfuckは4つの構成要素があることが分かりました。
 それぞれについて、初期化された状態がどうなるか考えてみましょう。
 
-### プログラム領域（prg）
+### プログラム領域（text）
 
 Brainfuckは実行を始めるとすぐにプログラム実行することから、
-prgにはプログラムがあることが初期状態であると考えられます。
+textにはプログラムがあることが初期状態であると考えられます。
 
 ### メモリ（mem)
 
@@ -142,7 +142,7 @@ rは0になっていなければなりません。
 ```java
 //  初期化
 pc = 0;
-prg = "++++++[>++++++[>+<-]<-]>>.-.";
+text = "++++++[>++++++[>+<-]<-]>>.-.";
 r = 0;
 mem = new byte[30000];
 ```
@@ -183,7 +183,7 @@ Wikipediaでは、
 とあります。
 さて、アーキテクチャの整理で触れたように、Brainfuckはプログラムがメモリではなく、
 プログラム領域に置かれます。
-Brainfuckでのフェッチは、プログラム領域（prg）から、pcの指す位置のプログラムを
+Brainfuckでのフェッチは、プログラム領域（text）から、pcの指す位置のプログラムを
 取り出すことなるでしょうか。
 例えば、下のようプログラムがあって、pcが3でったら、
 その位置にある"["が、取り出されます。
@@ -191,7 +191,7 @@ Brainfuckでのフェッチは、プログラム領域（prg）から、pcの指
 ```
     | :プログラムカウンタ（pc） = 3
     V
-"+++[>+<-]" :プログラム領域（prg）
+"+++[>+<-]" :プログラム領域（text）
 ```
 
 ### デコード
@@ -230,10 +230,10 @@ Brainfuckで考えると単純に命令を実行することに当たるでし�
 
 ```java
 //  動作
-while(prg.length() > pc) {
+while(text.length() > pc) {
 
     // フェッチ
-    char command = prg.charAt(pc);
+    char command = text.charAt(pc);
 
     // ここに実行を実装する予定
 
@@ -348,10 +348,10 @@ mem[r] = (byte) System.in.read();
       int count = 1;
       while(count > 0) {
           ++pc;
-          if(prg.charAt(pc) == '[') {
+          if(text.charAt(pc) == '[') {
               ++count;
           }
-          else if(prg.charAt(pc) == ']') {
+          else if(text.charAt(pc) == ']') {
               --count;
           }
       }                
@@ -363,10 +363,10 @@ mem[r] = (byte) System.in.read();
       int count = 1;
       while(count > 0) {
           --pc;
-          if(prg.charAt(pc) == '[') {
+          if(text.charAt(pc) == '[') {
               --count;
           }
-          else if(prg.charAt(pc) == ']') {
+          else if(text.charAt(pc) == ']') {
               ++count;
           }
       }                
@@ -390,21 +390,21 @@ public class Brainfuck {
 
         //  アーキテクチャ
         int pc;
-        String prg;
+        String text;
         int r;
         byte[] mem;
 
         //  初期化
         pc = 0;
-        prg = "++++++[>++++++[>+<-]<-]>>.-.";
+        text = "++++++[>++++++[>+<-]<-]>>.-.";
         r = 0;
         mem = new byte[30000];
 
         //  動作
-        while(prg.length() > pc) {
+        while(text.length() > pc) {
 
             // フェッチ
-            char command = prg.charAt(pc);
+            char command = text.charAt(pc);
 
             // 実行
             switch (command) {
@@ -439,10 +439,10 @@ public class Brainfuck {
                     int count = 1;
                     while(count > 0) {
                         ++pc;
-                        if(prg.charAt(pc) == '[') {
+                        if(text.charAt(pc) == '[') {
                             ++count;
                         }
-                        else if(prg.charAt(pc) == ']') {
+                        else if(text.charAt(pc) == ']') {
                             --count;
                         }
                     }                
@@ -455,10 +455,10 @@ public class Brainfuck {
                     int count = 1;
                     while(count > 0) {
                         --pc;
-                        if(prg.charAt(pc) == '[') {
+                        if(text.charAt(pc) == '[') {
                             --count;
                         }
-                        else if(prg.charAt(pc) == ']') {
+                        else if(text.charAt(pc) == ']') {
                             ++count;
                         }
                     }                
@@ -507,10 +507,10 @@ public class Brainfuck {
 
 ### 2016−04−10
 
-prgはtextに変更
-Brainf*ckのように伏せ字にする
-サンプルを充実させる
-特に分岐の例を追加し、VAXにおける分岐処理とフラグの章へ繋がるようにする
+* prgはtextに変更 → 修正した
+* Brainf\*ckのように伏せ字にする
+* サンプルを充実させる
+* 特に分岐の例を追加し、VAXにおける分岐処理とフラグの章へ繋がるようにする
 サンプルでのせるべき項目は:
 Hellowrold
 標準入力のケース
