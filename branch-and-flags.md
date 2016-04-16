@@ -33,7 +33,7 @@
 * 前の説明で使用されていたbrainf*ckプログラムを活用
 * BrainfuckとVAXではメモリとフラグでは混乱する？
   * 前回で説明されていたbrainf*ckをVAXで書いてそこでcompとb命令の例を先に見せる
-* 浮動小数点に関する箇所は不要
+* 浮動小数点に関する箇所は不要 -> **修正済**
 * 分岐命令の命名由来を書く（gtr -> **g**rea**t**e**r**）
 * 簡単＆複雑な条件については説明も書く（表にする、具体例も添える）
   * a < b -> a - b < 0
@@ -45,8 +45,8 @@ bgtr label
 
 label:
 ```
-* サンプルプログラムの前にJavaの各制御文をVAXで書いた場合の例を追加する -> **DONE**
-* サンプルプログラムについて
+* サンプルプログラムの前にJavaの各制御文をVAXで書いた場合の例を追加する -> **修正済**
+* サンプルプログラムについて -> **修正済**
   * 0x30は’0'にする
   * ラベル以外は1個インデントする
   * jmpから無条件ブランチ命令に変更(BRB)
@@ -220,13 +220,9 @@ addb2 $0x03,r0
 2つの値を比較して、結果に応じてフラグの値を更新します。
 
 ```text
-cmpb src1,src2  # Byte
-cmpw src1,src2  # Word
-cmpl src1,src2  # Long
-cmpf src1,src2  # Float
-cmpd src1,src2  # Double
-cmpg src1,src2  # G(何の略？)
-cmph src1,src2  # H(何の略？)
+cmpb src1,src2  # Byte型数値を比較
+cmpw src1,src2  # Word型数値を比較
+cmpl src1,src2  # Long型数値を比較
 ```
 
 実際は、`src1 - src2` を実行して、結果に応じてフラグを設定します。よって、各フラグの値は以下の通りとなります。
@@ -243,13 +239,9 @@ cmph src1,src2  # H(何の略？)
 Compare系と違い、Test系では1つの値を0と比較して、結果に応じてフラグの値を更新します。
 
 ```text
-tstb src1  # Byte
-tstw src1  # Word
-tstl src1  # Long
-tstf src1  # Float
-tstd src1  # Double
-tstg src1  # G(何の略？)
-tsth src1  # H(何の略？)
+tstb src1  # Byte数値を比較
+tstw src1  # Word数値を比較
+tstl src1  # Long数値を比較
 ```
 
 実際は、`src - 0` を実行して、結果に応じてフラグを設定します。よって、各フラグの値は以下の通りとなります。
@@ -275,20 +267,55 @@ movb r0,r1
 
 以下にVAXにおける分岐命令と分岐条件を記載します。(**全部紹介しなくてもいいかも**)
 
+### ゼロフラグとネガティブフラグによる分岐
+
+ゼロフラグおよびネガティブフラグの値を使うことで、2つの符号あり数値を比較することが可能となる。
+
+|分岐命令                               |分岐条件      |
+|:-------------------------------------|:-----------|
+|`bneq` (**N**ot **EQ**ual)            |Z = 0       |
+|`beql` (**EQ**ua**L**)                |Z = 1       |
+|`bgeq` (**G**reater than or **EQ**ual)|N = 0       |
+|`blss` (**L**e**SS** than)            |N = 1       |
+|`bgtr` (**G**rea**T**e**R** than)     |(N or Z) = 0|
+|`bleq` (**L**ess than or **EQ**ual)   |(N or Z) = 1|
+
+ゼロフラグおよびネガティブフラグの各値と分岐命令の対応は以下の通りとなる。
+
+**TODO: 表を作成する**
+
+### ゼロフラグとキャリーフラグによる分岐
+
+ゼロフラグおよびネガティブフラグの値を使うことで、2つの符号なし数値を比較することが可能となる。
+
+|分岐命令                                            |分岐条件      |
+|:--------------------------------------------------|:-----------|
+|`bcc`   (**C**arry **C**lear)                      |C = 0       |
+|`bcs`   (**C**arry **S**et)                        |C = 1       |
+|`bgtru` (**G**rea**T**e**R** than (**U**nsigned))  |(C or Z) = 0|
+|`blequ` (**L**ess than or **EQ**ual (**U**nsigned))|(C or Z) = 1|
+
+ゼロフラグおよびキャリーフラグの各値と分岐命令の対応は以下の通りとなる。
+
+**TODO: 表を作成する**
+
+### オーバーフローフラグによる分岐
+
+オーバーフローフラグに関する以下の分岐命令を使用することで、命令の処理の結果オーバーフローが発生した場合に処理を分岐させることが可能となる。
+
+|分岐命令                       |分岐条件      |
+|:-----------------------------|:-----------|
+|`bvc` (o**V**erflow **C**lear)|V = 0       |
+|`bvs` (o**V**erflow **S**et)  |V = 1       |
+
+### 無条件分岐
+
+上記の各分岐命令の他に、無条件で分岐を実施する命令も存在する。
+
 |分岐命令|分岐条件      |
 |:------|:-----------|
-|`bneq` |Z = 0       |
-|`beql` |Z = 1       |
-|`bgtr` |(N or Z) = 0|
-|`bleq` |(N or Z) = 1|
-|`bgeq` |N = 0       |
-|`blss` |N = 1       |
-|`bgtru`|(C or Z) = 0|
-|`blequ`|(C or Z) = 1|
-|`bvc`  |V = 0       |
-|`bvs`  |V = 1       |
-|`bcc`  |C = 0       |
-|`bcs`  |C = 1       |
+|`brb`  |なし(常に分岐)|
+
 
 ## 分岐を用いたサンプルプログラム
 
@@ -359,7 +386,7 @@ while (pos < 5) { // ループ1
     num -= min[pos];
     val++;
   }
-  buf[pos++] = (char)(val + 0x30); // 数値を文字コードへ変換(0x30を加算)
+  buf[pos++] = (char)(val + '0'); // 数値を文字コードへ変換('0'(0x30)を加算)
 }
 System.out.println(buf);
 
@@ -377,43 +404,43 @@ System.out.println(buf);
 # r3: 現在の桁位置
 # r4: 桁の数値
 
-movl $num, r0
-movl $min, r1
-movl $buf, r2
-movb $0, r3
+  movl $num, r0
+  movl $min, r1
+  movl $buf, r2
+  movb $0, r3
 
 loop1:
 
-movb $0, r4
+  movb $0, r4
 loop2:
-cmpw (r0), (r1)
-blss eloop2    # 分岐2
-subw2 (r1), (r0)
-incb r4
-jmp loop2
+  cmpw (r0), (r1)
+  blss eloop2    # 分岐2
+  subw2 (r1), (r0)
+  incb r4
+  brb loop2
 eloop2:
 
-addb2 $48, r4
-movb r4, (r2)
+  addb2 $48, r4
+  movb r4, (r2)
 
-incb r3
-addl2 $2, r1
-addl2 $1, r2
-cmpb $5, r3
-bgtr loop1    # 分岐1
+  incb r3
+  addl2 $2, r1
+  addl2 $1, r2
+  cmpb $5, r3
+  bgtr loop1    # 分岐1
 
-movl $args1, ap
-chmk $4
+  movl $args1, ap
+  chmk $4
 
-movl $args2, ap
-chmk $1
+  movl $args2, ap
+  chmk $1
 
 .data
-args1: .long 3, 1, buf, 6
-args2: .long 1, 0
-num: .word 65535
-min: .word 10000, 1000, 100, 10, 1
-buf: .byte 0, 0, 0, 0, 0, 10
+  args1: .long 3, 1, buf, 6
+  args2: .long 1, 0
+  num: .word 65535
+  min: .word 10000, 1000, 100, 10, 1
+  buf: .byte 0, 0, 0, 0, 0, 10
 ```
 
 上記の分岐1では、先にcmpb命令を使って現在の桁の位置を保存しているレジスタr3と数値の5を比較し、レジスタの値が5未満の場合(ゼロフラグとネガティブフラグがともに0)はラベルloop1まで移動して次の桁の処理に進むようになっています。これによりJavaのwhile文と同様の処理を実現しています。
