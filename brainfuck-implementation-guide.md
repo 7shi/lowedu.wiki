@@ -385,7 +385,7 @@ main()メソッドにthrows IOExceptionがついているのは、System.in.read
 ```java
 import java.io.IOException;
 
-public class Brainfuck {
+public class Brainfxck {
 
     public static void main(String[] args) throws IOException {
 
