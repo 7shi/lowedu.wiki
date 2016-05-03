@@ -308,7 +308,9 @@ Javaでの一例として下のように書きました。
 System.out.print((char) mem[r]);
 
 //  入力
-mem[r] = (byte) System.in.read();
+do {
+    mem[r] = (byte) System.in.read();
+} while(mem[r] < (byte)' ');
 ```
 
 ### 条件分岐、"[", "]"
@@ -431,7 +433,9 @@ public class Brainfxck {
                 break;
             case ',':
                 //  入力
-                mem[r] = (byte) System.in.read();
+                do {
+                    mem[r] = (byte) System.in.read();
+                } while(mem[r] < (byte)' ');
                 break;
             case '[':
                 //  "["はレジスタが指す位置のデータが0なら、対応する"]"へ飛びます。
