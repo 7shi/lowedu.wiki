@@ -504,7 +504,7 @@ movl は前から後ろに代入します: movl $args1, ap ⇒ ap = args1をあ�
 ap はレジスタと呼ばれます。変数のようなものです。
 $args1はdataセクションのargs1:を示しています。
 
-**【修正】バイナリダンプの「00 02」のところは２バイトでなく４バイトにする(n)**
+**【修正】バイナリダンプの「00 02」のところは２バイトでなく４バイトにする(n)→完了**
 
 dataセクションのargs1:は以下のように書かれています。
 
@@ -575,7 +575,7 @@ public class FileDump {
     	try {
 			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
 		} catch (IOException e) {
-			e.printStackTrace();
+			System.exit(0);
 		}
         
     	//headerのサイズ
@@ -630,7 +630,7 @@ public class FileDump {
 }
 ```
 
-**【修正】「a.outからすべてのバイトを読み取り、byte配列に読み込む」のところ、catchでシステム終了させる(n)**
+**【修正】「a.outからすべてのバイトを読み取り、byte配列に読み込む」のところ、catchでシステム終了させる(n)→完了**
 
 **【修正】CopyOfRange、arraycopyの説明を追加する(n)**
 
