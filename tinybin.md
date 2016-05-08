@@ -551,7 +551,13 @@ $4とapに格納されている値を引数として、カーネルに対して�
 
 ### VAXのバイナリの仕様
 
-VAXは以下のようにメモリ上にマップされます。
+VAX（のOS）は、プログラムを以下のようにメモリ上に展開します。
+
+![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
+
+
+
+
 ![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
 
 セグメントの領域は必ず0x200の単位で確保されます。
