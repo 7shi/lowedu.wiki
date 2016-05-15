@@ -30,7 +30,7 @@
   * 前回で説明されていたbrainf*ckをVAXで書いてそこでcompとb命令の例を先に見せる -> **修正済**
 * 浮動小数点に関する箇所は不要 -> **修正済**
 * 分岐命令の命名由来を書く（gtr -> **g**rea**t**e**r**） -> **修正済**
-* 簡単＆複雑な条件については説明も書く（表にする、具体例も添える）
+* 簡単＆複雑な条件については説明も書く（表にする、具体例も添える）-> **修正済**
   * a < b -> a - b < 0
 * 例をのせる
 
@@ -107,7 +107,7 @@ cmpb (r1), (r2)
 beql skip
 ```
 
-分岐処理に関しては、VAXにおいてもBrainf*ckと同様に２つのステップを通して行われますが、以下のようにBrainf*ckとは若干異なります。
+分岐処理に関しては、VAXにおいてもBrainf*ckと同様に２つのステップを通して行われますが、以下のように若干異なります。
 
 1. 命令実行後に、結果に応じて各**フラグ**の値が更新される(上記の例ではcmpb命令)
 2. 分岐命令を使って、各フラグの値をチェックして分岐する(上記の例ではbeql命令)
@@ -249,7 +249,12 @@ beql skip
 
 ゼロフラグおよびネガティブフラグの各値と分岐命令の対応は以下の通りとなる。
 
-**TODO: 表を作成する**
+![Zflag](https://cloud.githubusercontent.com/assets/1910488/15272291/fa3c0b6e-1aac-11e6-8e90-13e37dc92d98.png)
+
+![Nflag](https://cloud.githubusercontent.com/assets/1910488/15272297/5ca55288-1aad-11e6-9b70-2f8442a1c180.png)
+
+![ZNflag](https://cloud.githubusercontent.com/assets/1910488/15272304/7c3947bc-1aad-11e6-96b4-c1b200853ab9.png)
+
 
 ### ゼロフラグとキャリーフラグによる分岐
 
@@ -264,7 +269,10 @@ beql skip
 
 ゼロフラグおよびキャリーフラグの各値と分岐命令の対応は以下の通りとなる。
 
-**TODO: 表を作成する**
+![Zflag](https://cloud.githubusercontent.com/assets/1910488/15272310/cbace574-1aad-11e6-8925-a1ff61fef2f0.png)
+
+![ZCflag](https://cloud.githubusercontent.com/assets/1910488/15272314/df3b3de8-1aad-11e6-914e-353408c69b20.png)
+
 
 ### オーバーフローフラグによる分岐
 
