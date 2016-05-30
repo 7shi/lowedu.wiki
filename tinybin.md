@@ -889,7 +889,6 @@ hELLO
 
 ### バイナリコードを分析しよう
 
-
 ```text
 $ vaxdis a.out
 magic = 00000108, text  = 00000024, data   = 00000020, bss    = 00000000
