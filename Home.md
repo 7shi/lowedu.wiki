@@ -70,6 +70,8 @@
 * [ローカルエコーをやめる](noecho)
 * [Ancient UNIXのcrt0.sを読む](http://qiita.com/7shi/items/71532036c53d321a2b17)
 * [アセンブリ言語のREPL](https://github.com/yrp604/rappel) - この発想はなかった
+* [Unix考古学 Truth of the Legend](http://asciidwango.jp/post/142281038535/unix%E8%80%83%E5%8F%A4%E5%AD%A6-truth-of-the-legend)
+* [バークレー版UNIXの20年](http://www.oreilly.co.jp/BOOK/osp/OpenSource_Web_Version/chapter03/chapter03.html) ([原文](http://www.oreilly.com/openbook/opensources/book/kirkmck.html))
 
 #### PDP-11
 
