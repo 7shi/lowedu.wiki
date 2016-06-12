@@ -86,8 +86,8 @@
 * [MacでのCross-Compiler環境構築手順など](http://quwahara.hatenablog.com/entry/2015/11/09/125128)
 * [callsの挙動を調べた](calls)
 * [VAX開発への路を辿る1-4 (VAX読み物)](http://www.jsces.org/Issue/backnumber/default_003.html)
-* [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/4515/4515pro.html)
-* [Call命令のスタック図](http://www2.hmc.edu/www_common/OVMS072-OLD/72final/5843/5843pro_002.html#4512_stack_frame)
+* [VAX MACRO and Instruction Set Reference Manual (英語版の命令セットマニュアル)](http://www.itec.suny.edu/scsys/vms/OVMSDOC073/V73/4515/4515pro.html)
+* [Call命令のスタック図](http://www.itec.suny.edu/scsys/vms/OVMSDOC072/72final/5843/5843pro_002.html#4512_stack_frame)
 
 浜田直樹氏（[@xylnao11](https://twitter.com/xylnao11)）によるVAXやUNIX/32Vのスライドや記事です。
 
