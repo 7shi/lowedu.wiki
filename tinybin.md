@@ -554,6 +554,8 @@ VAXでは、エントリマスクと呼ばれる関数で使用するレジス�
 
 ### movl $args1, ap
 
+REPL入れる
+
 ![movl $args1, ap](https://dl.dropboxusercontent.com/u/70189406/hikaku2_1.png)
 
 movl は前から後ろに代入します: movl $args1, ap ⇒ ap = args1をあらわします。
