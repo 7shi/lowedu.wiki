@@ -31,7 +31,6 @@ REPLを使って、VAXの機械語に慣れてみましょう。
 
 VAX（のOS）は、プログラムを以下のようにメモリ上に展開します。
 
-![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
 
 
 
