@@ -194,3 +194,122 @@ CPUはPCが指しているメモリアドレスを使ってメモリから命令
 次に、読み込んだ機械語を解釈して実行します。
 命令によって、メモリやレジスタから値を読み込んだり、計算を行ったり、メモリやレジスタに値を書き込む等の処理が行われます。
 
+## VAXの基礎知識
+
+### レジスタ
+
+VAXは、R0～R15の16個の汎用レジスタを持っています。
+特定のレジスタには特定の使い方と特殊な名前がつけられています。
+
+R15はPC（プログラム・カウンタ）です。
+
+R14はSP（スタック・ポインタ）です。
+
+R13はFP（フレーム・ポインタ）です。
+
+R12はAP（引数ポインタ）です。
+
+R0～R11は一般的なレジスタです。
+
+
+### アセンブリ言語
+
+REPLを使って、VAXの機械語に慣れてみましょう。
+
+ * movl命令
+
+    movl source,dest
+
+
+### VAXのバイナリの仕様
+
+VAX（のOS）は、プログラムを以下のようにメモリ上に展開します。
+
+
+
+
+
+![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
+
+セグメントの領域は必ず0x200の単位で確保されます。
+この例だとtextセグメントのサイズは0x14ですが、メモリ上では0x200のサイズの領域が確保されています。
+
+**【修正】パディングの抽象的な説明を先に入れ、↑の具体例を出す(n)**
+
+以下にVAXのメモリマップのjavaでの実装例を示します。
+
+javaでの実装例
+```java
+public class FileDump {
+    public static void main(String[] args){
+    	/*
+    	 * a.outのファイルの構成
+    	 */
+    	//a.out
+    	byte[] aout = null;
+    	
+    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
+    	try {
+			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+		} catch (IOException e) {
+			System.exit(0);
+		}
+        
+    	//headerのサイズ
+    	int headerSize = 32;
+    	//header(a.outの0byte～32byte)
+    	byte header[] = Arrays.copyOfRange(aout,0,headerSize);
+    	
+    	//textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
+    	int textSize = header[7] << 12 | header[6] << 8 | header[5] << 4 | header[4];
+    	//dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
+    	int dataSize = header[11] << 12 | header[10] << 8 | header[9] << 4 | header[8];
+    	
+    	//textセグメント(a.outの33byte+textセグメントのサイズ)
+    	byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
+    	//dataセグメント
+    	byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
+    	
+    	//出力
+    	print(header);
+    	print(text);
+    	print(data);
+    	
+    	/*
+    	 * a.outのメモリ配置
+    	 */
+    	//メモリ上のtextセグメントのサイズ
+    	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
+    	//メモリ上のdataセグメントのサイズ
+    	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
+    	
+    	//メモリ
+    	byte mem[] = new byte[textSizeMem + dataSizeMem];
+    	//a.outのtextセグメントをメモリに格納する
+    	System.arraycopy(text,0,mem,0,text.length);
+    	//a.outのdataセグメントをメモリに格納する
+    	System.arraycopy(data,0,mem,textSizeMem,data.length);
+
+    	//出力
+    	print(mem);
+    }
+
+    /*
+     * 出力用関数
+     */
+    public static void print(byte[] b){
+    	for(int i=0;i<b.length;i++){
+   	    	if(i%16 == 0) System.out.print("\n");
+   	    	System.out.printf("%02x ",b[i]);
+    	}
+    	System.out.print("\n");
+    }
+}
+```
+
+**【修正】CopyOfRange、arraycopyの説明を追加する(n)**
+
+### システムコール
+
+システムコールとは…。
+
