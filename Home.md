@@ -8,8 +8,8 @@
 1. 【完了】Brainf*ck インタプリタ
 1. 【完了】VAX 逆アセンブラ
 1. 【完了】VAX インタプリタ（ユーザーモード）
-1. 草稿作成（目標6月） **<-- 今ココ！**
-1. 摺合せ（目標9月）
+1. 草稿作成（目標9月？） **<-- 今ココ！**
+1. 摺合せ（目標年内？）
 1. 持ち込み
 1. 手直し・清書
 1. 完成
@@ -149,4 +149,7 @@
 * https://gist.github.com/7shi/4c05ba4335eba3876834
 
 #### VAX インタプリタ
+
 * https://github.com/kusabanachi/VaxInterpreter ([パッチ](https://gist.github.com/7shi/0f4721fc510087c8458d))
+* https://github.com/hiro4669/ve3
+* https://bitbucket.org/7shi/vax (未完成)
