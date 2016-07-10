@@ -32,6 +32,7 @@
     * エントリマスク
 1. 簡単なCでシステムコールの説明など (ふ)
     * => [[opencloseread]]
+    * => [[creatlseek]]
     * exit, open, read, write, close, creat, stat
     * f系: fopen, fread, fwrite, fclose, fseek
     * sbrk
