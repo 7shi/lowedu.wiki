@@ -28,9 +28,12 @@
 
 2.  [バイナリの作り方](tinybin4)
 
-    * VAXのバイナリ
     * バイナリの実行
+        * VAXバイナリの例
+        * vaxrun
     * コンパイル
+        * vaxcc
+        * vaxas
 
 3.  [バイナリを分析しよう](tinybin2)
 
