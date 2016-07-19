@@ -3,14 +3,20 @@
 これから、VAXのインタプリタを作ります。
 そのために必要なVAXの基礎知識を説明します。
 
-## レジスタ
+## メモリ
+
+* 番地
+
+## CPU
+
+### レジスタ
 
 VAXは、アドレスやデータを一時的に記憶数rための16個の汎用レジスタを持っています。
 個々のレジスタはRn（nは0～15の整数）であらわします。
 
 特定のレジスタには特定の使い方と特殊な名前がつけられています。
 
-### 専用レジスタ
+* 専用レジスタ
 
 R15はPC（プログラム・カウンタ）です。
 
@@ -20,7 +26,7 @@ R13はFP（フレーム・ポインタ）です。
 
 R12はAP（引数ポインタ）です。
 
-### 汎用レジスタ
+* 汎用レジスタ
 
 R2～R11は特別な意味を持たない汎用レジスタです。プログラムで自由に使うことができます。
 
@@ -28,131 +34,67 @@ R1は関数の結果を返すために使用されます。
 
 R0は関数の結果やサービスのステータスを表すために使用されます。
 
-### ステータスレジスタ
+* ステータスレジスタ
 
 VAXでは、演算の状態をステータスレジスタで管理しています。
 
-## 仮想メモリ
+## プログラムの実行
 
-VAXの物理メモリと仮想メモリの話を書く。
+### バイナリ
 
+プログラムは0と1からなるバイナリファイルです。
+
+バイナリエディタを使ってバイナリを作ってみましょう。
+
+まず、バイナリエディタをインストールします。
+
+バイナリエディタは16進数で表示します。
+
+```text
+08 01 00 00 14 00 00 00  20 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 d0 8f 00 02 00 00  5c bc 04 d0 8f 10 02 00
+00 5c bc 01 03 00 00 00  01 00 00 00 18 02 00 00
+06 00 00 00 01 00 00 00  00 00 00 00 68 65 6c 6c
+6f 0a 00 00
+```
+
+### 実行
+
+現在、実際に動作するVAXを入手することは困難です。
+そこで、VAX仮想マシンを使って実行してみることにします。
+
+VAX仮想マシンでは、まず、バイナリをメモリに読み込みます。
+次に、PCがバイナリを読み込んだメモリの番地を
 
 ## アセンブリ言語
 
-アセンブリ言語とは…
+先ほど機械語を直接打ち込んでバイナリファイルを作成しました。
+16進数は人間が扱うには不便なことが多いです。
 
-### 記法
+そこで、機械語と1対1対応するアセンブリ言語を
 
-* AT&T記法
-* Intel記法
+### 命令形式
 
-アセンブリ言語は、オペコードとオペランドからなります。
+アセンブリ言語は、ラベル、オペコード、オペランド、コメントからなります。
 VAXのアセンブリ言語も一般の場合と同様に、以下のような構文であらわされます。
 
 ```text
-オペコード オペランド1, オペランド2, …, オペランドn
+ラベル:オペコード オペランド1, オペランド2, …, オペランドn ;コメント
 ```
 
 オペコードには、命令セットの中の命令を1つ指定します。
 オペランドは、命令が参照するデータ（およびその指定方法）を指定します。
 
-### 命令セット
-
-### コメント
-
 ### セクション
-
-### ラベル
-
-### データ形式
 
 ### 式
 
 ### アドレッシングモード
 
-## バイナリのフォーマット
+### REPL
 
-VAX（のOS）は、プログラムを以下のようにメモリ上に展開します。
 
-![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
-
-セグメントの領域は必ず0x200の単位で確保されます。
-この例だとtextセグメントのサイズは0x14ですが、メモリ上では0x200のサイズの領域が確保されています。
-
-**【修正】パディングの抽象的な説明を先に入れ、↑の具体例を出す(n)**
-
-以下にVAXのメモリマップのjavaでの実装例を示します。
-
-javaでの実装例
-```java
-public class FileDump {
-    public static void main(String[] args){
-    	/*
-    	 * a.outのファイルの構成
-    	 */
-    	//a.out
-    	byte[] aout = null;
-    	
-    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
-    	try {
-			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
-		} catch (IOException e) {
-			System.exit(0);
-		}
-        
-    	//headerのサイズ
-    	int headerSize = 32;
-    	//header(a.outの0byte～32byte)
-    	byte header[] = Arrays.copyOfRange(aout,0,headerSize);
-    	
-    	//textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
-    	int textSize = header[7] << 12 | header[6] << 8 | header[5] << 4 | header[4];
-    	//dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
-    	int dataSize = header[11] << 12 | header[10] << 8 | header[9] << 4 | header[8];
-    	
-    	//textセグメント(a.outの33byte+textセグメントのサイズ)
-    	byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
-    	//dataセグメント
-    	byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
-    	
-    	//出力
-    	print(header);
-    	print(text);
-    	print(data);
-    	
-    	/*
-    	 * a.outのメモリ配置
-    	 */
-    	//メモリ上のtextセグメントのサイズ
-    	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
-    	//メモリ上のdataセグメントのサイズ
-    	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
-    	
-    	//メモリ
-    	byte mem[] = new byte[textSizeMem + dataSizeMem];
-    	//a.outのtextセグメントをメモリに格納する
-    	System.arraycopy(text,0,mem,0,text.length);
-    	//a.outのdataセグメントをメモリに格納する
-    	System.arraycopy(data,0,mem,textSizeMem,data.length);
-
-    	//出力
-    	print(mem);
-    }
-
-    /*
-     * 出力用関数
-     */
-    public static void print(byte[] b){
-    	for(int i=0;i<b.length;i++){
-   	    	if(i%16 == 0) System.out.print("\n");
-   	    	System.out.printf("%02x ",b[i]);
-    	}
-    	System.out.print("\n");
-    }
-}
-```
-
-**【修正】CopyOfRange、arraycopyの説明を追加する(n)**
 
 ## システムコール
 
