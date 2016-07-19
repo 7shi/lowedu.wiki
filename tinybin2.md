@@ -1,5 +1,98 @@
 # バイナリコードを分析しよう
 
+## ファイルサイズの縮小
+
+## バイナリダンプ
+
+VAX（のOS）は、プログラムを以下のようにメモリ上に展開します。
+
+![メモリマップ](https://dl.dropboxusercontent.com/u/70189406/bin-mem.png)
+
+セグメントの領域は必ず0x200の単位で確保されます。
+この例だとtextセグメントのサイズは0x14ですが、メモリ上では0x200のサイズの領域が確保されています。
+
+**【修正】パディングの抽象的な説明を先に入れ、↑の具体例を出す(n)**
+
+以下にVAXのメモリマップのjavaでの実装例を示します。
+
+javaでの実装例
+```java
+public class FileDump {
+    public static void main(String[] args){
+    	/*
+    	 * a.outのファイルの構成
+    	 */
+    	//a.out
+    	byte[] aout = null;
+    	
+    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
+    	try {
+			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+		} catch (IOException e) {
+			System.exit(0);
+		}
+        
+    	//headerのサイズ
+    	int headerSize = 32;
+    	//header(a.outの0byte～32byte)
+    	byte header[] = Arrays.copyOfRange(aout,0,headerSize);
+    	
+    	//textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
+    	int textSize = header[7] << 12 | header[6] << 8 | header[5] << 4 | header[4];
+    	//dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
+    	int dataSize = header[11] << 12 | header[10] << 8 | header[9] << 4 | header[8];
+    	
+    	//textセグメント(a.outの33byte+textセグメントのサイズ)
+    	byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
+    	//dataセグメント
+    	byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
+    	
+    	//出力
+    	print(header);
+    	print(text);
+    	print(data);
+    	
+    	/*
+    	 * a.outのメモリ配置
+    	 */
+    	//メモリ上のtextセグメントのサイズ
+    	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
+    	//メモリ上のdataセグメントのサイズ
+    	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
+    	
+    	//メモリ
+    	byte mem[] = new byte[textSizeMem + dataSizeMem];
+    	//a.outのtextセグメントをメモリに格納する
+    	System.arraycopy(text,0,mem,0,text.length);
+    	//a.outのdataセグメントをメモリに格納する
+    	System.arraycopy(data,0,mem,textSizeMem,data.length);
+
+    	//出力
+    	print(mem);
+    }
+
+    /*
+     * 出力用関数
+     */
+    public static void print(byte[] b){
+    	for(int i=0;i<b.length;i++){
+   	    	if(i%16 == 0) System.out.print("\n");
+   	    	System.out.printf("%02x ",b[i]);
+    	}
+    	System.out.print("\n");
+    }
+}
+```
+
+**【修正】CopyOfRange、arraycopyの説明を追加する(n)**
+
+## メモリダンプ
+
+## 逆アセンブラ
+
+## バイナリの実行
+
+
 ## バイナリコードを逆アセンブルしてみよう
 
 ### C言語のソースコードから作成したバイナリコード
