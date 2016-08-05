@@ -467,7 +467,6 @@ if(mem[r] != 0) {
 命令も全て実装できたので、今までものを全てまとめてみましょう。 
 とりあえずの例として、"BF"が出力されるBrainf\*ckプログラムが書いてあります。
 Brainf\*ckプログラミングについては、次で少し説明していきます。
-なお、今までの説明には出ていない部分で、main()メソッドにthrows IOExceptionがついていますが、入力にあるSystem.in.read()の影響です。
 
 ```java
 import java.io.IOException;
