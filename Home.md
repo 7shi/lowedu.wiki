@@ -28,7 +28,7 @@
     * [VAXの機械語教材（叩き台）](vaxintro)
 1. [BFと対比してフラグやループの説明 (つ)] (branch-and-flags)
 1. calls (ふ)
-    * スタック、スタックフレーム[[stackframe]]
+    * [スタック、スタックフレーム](stackframe)
     * エントリマスク
 1. 簡単なCでシステムコールの説明など (ふ)
     * => [[opencloseread]]
