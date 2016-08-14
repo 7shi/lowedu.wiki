@@ -29,7 +29,7 @@
 1. [BFと対比してフラグやループの説明 (つ)] (branch-and-flags)
 1. calls (ふ)
     * [スタック、スタックフレーム](stackframe)
-    * エントリマスク
+    * [エントリマスク](entrymask)
 1. 簡単なCでシステムコールの説明など (ふ)
     * => [[opencloseread]]
     * => [[creatlseek]]
