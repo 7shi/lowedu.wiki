@@ -30,6 +30,8 @@
 1. calls (ふ)
     * [スタック、スタックフレーム](stackframe)
     * [エントリマスク](entrymask)
+    * [Calls命令](calls)
+    * [Ret命令](ret)
 1. 簡単なCでシステムコールの説明など (ふ)
     * => [[opencloseread]]
     * => [[creatlseek]]
