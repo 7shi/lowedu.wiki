@@ -33,12 +33,11 @@
     * [Calls命令](calls)
     * [Ret命令](ret)
 1. 簡単なCでシステムコールの説明など (ふ)
-    * => [[opencloseread]]
-    * => [[creatlseek]]
+    * => [open/close/readシステムコール](opencloseread)
+    * => [creat/lseekシステムコール](creatlseek)
     * => [[sbrk]]
-    * exit, open, read, write, close, creat, stat
+    * exit, stat
     * f系: fopen, fread, fwrite, fclose, fseek
-    * sbrk
     * access, chmod
     * fork, exec, wait
 1. コマンドの動作確認 (ふ)
