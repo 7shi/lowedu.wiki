@@ -34,10 +34,9 @@
     * [Ret命令](ret)
 1. 簡単なCでシステムコールの説明など (ふ)
     * => [open/close/readシステムコール](opencloseread)
-    * => [creat/lseekシステムコール](creatlseek)
+    * => [creat/lseekシステムコールとf(open/read/write/close/seek)](creatlseek)
     * => [[sbrk]]
     * exit, stat
-    * f系: fopen, fread, fwrite, fclose, fseek
     * access, chmod
     * fork, exec, wait
 1. コマンドの動作確認 (ふ)
