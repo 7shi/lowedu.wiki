@@ -1,15 +1,60 @@
-creat/lseekシステムコールとfopen/fread/fwrite
+creat/lseekシステムコールとfopen/fread/fwrite/fseek
 
 # 概要
-libcのライブラリであるfopen/fread/fseek/fwriteは多用される関数であり(nmなどで使われている)，
-これらのライブラリではcreat/lseekが使われている．
-よって，これら2つのシステムコールの実装を行い，4つのライブラリ関数を利用したプログラムを実行できるように
-インタプリタを拡張します．
+Unixには様々なシステムコールが用意されていますが，中にはそれらシステムコールを内部で使用し，プログラマにとって使いやすい関数を提供してくれる場合があります．例えば，文字などを標準出力に出力するprintfはデバッグなどに有用な関数ですが，内部でwriteシステムコールを使っています．このような関数は，通常OS開発者によってライブラリとして提供されています．そのライブラリをlibcと呼んでいます．
+libcの中にはprintfだけでなく，fgetsやfputs, getcharなどがあります．
+この中でも特にfopen/fread/fseek/fwriteは多用されるため，ここではこれらの関数を実行することを目的にします．これらの関数から推測できる通り，先頭文字"f"を削除するとそのままシステムコールの名前になります．そのため，これらの関数はシステムコールのラッパー関数と考えることができます．
+
+一例として，以下にfopenの定義を示します．
+
+```c:usr/src/libc/stdio/fopen.c
+#include        <stdio.h>
+#include        <errno.h>
+
+FILE *
+fopen(file, mode)
+char *file;
+register char *mode;
+{
+        extern int errno;
+        register f;
+        register FILE *iop;
+        extern FILE *_lastbuf;
+
+        for (iop = _iob; iop->_flag&(_IOREAD|_IOWRT); iop++)
+                if (iop >= _lastbuf)
+                        return(NULL);
+        if (*mode=='w')
+                f = creat(file, 0666);
+        else if (*mode=='a') {
+                if ((f = open(file, 1)) < 0) {
+                        if (errno == ENOENT)
+                                f = creat(file, 0666);
+                }
+                lseek(f, 0L, 2);
+        } else
+                f = open(file, 0);
+        if (f < 0)
+                return(NULL);
+        iop->_cnt = 0;
+        iop->_file = f;
+        if (*mode != 'r')
+                iop->_flag |= _IOWRT;
+        else
+                iop->_flag |= _IOREAD;
+        return(iop);
+}
+
+```
+この例を見ると，内部ではopenシステムコールが使われていることが分かりますが，それ以外にもcreatシステムコール，lseekシステムコールが使われていることがわかると思います．そのため，fopen関数を実行するには，この2つのシステムコールをまずは実装する必要があります．．
 
 ## creat
+creatシステムコールは，指定されたファイル名とモードで新規にファイルを作ります．第一引数でファイル名を指定し，第二引数で作成するファイルモード(読み込みや書き込み)を指定します．正常に作成できた場合はopenシステムコールによってファイルを開き，そのファイルディスクリプタを返します．処理に失敗した場合は-1を返します．
+
 creatシステムコールのインタフェースは次のとおりです．
 
 ```usr/src/libc/sys/creat.s
+
 file = creat(string, mode);
 file == -1 if error
 ```
@@ -94,6 +139,8 @@ struct inode *ip;
 - 失敗した場合は-1を返す．
 
 ## lseek
+通常openシステムコールでファイルを開くと，ファイルの先頭から読み書きすることができます．しかし，場合によっては読み書き位置をずらしたい場合があります．例えばファイルに追記したい場合，現在書き込まれているデータの一番最後に書き込み位置をずらす必要があります．このような要求を実現するためのシステムコールがlseekです．lseekは，3つの引数取ります．第一引数で対象ファイルのファイルディスクリプタを取り，第二引数でオフセット(先頭から何バイトずらすか)を取ります．第三引数は"どこから"オフセットバイトずらすかを決めます．
+この，"どこから"というのは，3種類指定でき，"ファイルの先頭から"，"現在のオフセットから"，"ファイルの差末尾から"が指定可能です．
 
 lseekのインタフェースは次のとおりです．
 
@@ -164,7 +211,7 @@ struct  user
 
 ##動作確認プログラム
 次のプログラムを実行し，lseek/creatおよび，fopen/fread/fclose/fseekが正しく実行できることを
-確認します．
+確認します．このプログラムの実行には，これまで実装したシステムコールだけではなく，そこで使われるVAXの命令をすべて正しく実装することが必要になります．
 
 ```c:frw.c
 #include <stdio.h>
