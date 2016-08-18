@@ -35,9 +35,10 @@
 1. 簡単なCでシステムコールの説明など (ふ)
     * => [open/close/readシステムコール](opencloseread)
     * => [creat/lseekシステムコールとf(open/read/write/close/seek)](creatlseek)
-    * => [[sbrk]]
+    * => [sbrkシステムコール](sbrk)
+    * => [accessシステムコール](access)
     * exit, stat
-    * access, chmod
+    * chmod
     * fork, exec, wait
 1. コマンドの動作確認 (ふ)
     * cat, echo, yes, cal, nm, strip
