@@ -1,6 +1,4 @@
-chmod
-
-概要
+# 概要
 chmodシステムコールは，ファイルのパーミションを変更するシステムコールです．ファイルのパーミションには，READ, WRITE, EXECUTE属性が設定でき，それぞれowner, group, other単位で設定できます．
 
 ## chmod
