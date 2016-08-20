@@ -37,6 +37,7 @@
     * => [creat/lseekシステムコールとf(open/read/write/close/seek)](creatlseek)
     * => [sbrkシステムコール](sbrk)
     * => [accessシステムコール](access)
+    * => [statシステムコール](stat)
     * exit, stat
     * chmod
     * fork, exec, wait
