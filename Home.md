@@ -38,8 +38,8 @@
     * => [sbrkシステムコール](sbrk)
     * => [accessシステムコール](access)
     * => [statシステムコール](stat)
+    * => [chmodシステムコール](chmod)
     * exit
-    * chmod
     * fork, exec, wait
 1. コマンドの動作確認 (ふ)
     * cat, echo, yes, cal, nm, strip
