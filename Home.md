@@ -39,7 +39,7 @@
     * => [accessシステムコール](access)
     * => [statシステムコール](stat)
     * => [chmodシステムコール](chmod)
-    * => [fork/waitシステムコール](fork/wait)
+    * => [fork/waitシステムコール](forkwait)
     * exit
     * exec
 1. コマンドの動作確認 (ふ)
