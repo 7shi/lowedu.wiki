@@ -39,8 +39,9 @@
     * => [accessシステムコール](access)
     * => [statシステムコール](stat)
     * => [chmodシステムコール](chmod)
+    * => [fork/waitシステムコール](fork/wait)
     * exit
-    * fork, exec, wait
+    * exec
 1. コマンドの動作確認 (ふ)
     * cat, echo, yes, cal, nm, strip
 1. ツールチェイン (く)
