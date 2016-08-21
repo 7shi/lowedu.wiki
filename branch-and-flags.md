@@ -517,16 +517,16 @@ A
 以下は実行例です。
 
 ```text
-> ./program1
+> ./program2
 21
 1
-> ./program1
+> ./program2
 12
 2
-> ./program1
+> ./program2
 11
 0
-> ./program1
+> ./program2
 1a
 !
 ```
@@ -540,10 +540,10 @@ A
 以下は実行例です。
 
 ```text
-> ./program1
+> ./program3
 a8
 aaaaaaaa
-> ./program1
+> ./program3
 aa
 !
 ```
