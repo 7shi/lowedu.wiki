@@ -41,7 +41,7 @@
     * => [chmodシステムコール](chmod)
     * => [fork/waitシステムコール](forkwait)
     * => [execシステムコール](exec)
-    * exit
+    * => [exitシステムコール](exit)
 1. コマンドの動作確認 (ふ)
     * cat, echo, yes, cal, nm, strip
 1. ツールチェイン (く)
