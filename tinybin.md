@@ -18,31 +18,17 @@
             * ラベル
             * コメント
         * セクション
-        * 式
-        * アドレッシングモード
+        * vaxas
         * REPL
     * C言語
         * vaxcc
-        * vaxas
-        * vaxrun
-        * vaxdis
 
 2.  [バイナリを作ろう](tinybin4)
 
     * C言語（printf）で"hello"
-        * vaxcc
-        * vaxas
-        * vaxrun
         * vaxdis
     * C言語（write）で"hello"
-        * vaxcc
-        * vaxas
-        * vaxrun
-        * vaxdis
     * アセンブリ言語で"hello"
-        * vaxas
-        * vaxrun
-        * vaxdis
 
 3.  [バイナリを分析しよう](tinybin2)
 
