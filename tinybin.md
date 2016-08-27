@@ -23,15 +23,12 @@
     * C言語
         * vaxcc
 
-2.  [バイナリを作ろう](tinybin4)
-
-    * C言語（printf）で"hello"
-        * vaxdis
-    * C言語（write）で"hello"
-    * アセンブリ言語で"hello"
-
 3.  [バイナリを分析しよう](tinybin2)
 
+    * 分析対象のバイナリファイル
+        * C言語（printf）で"hello"
+            * vaxdis
+        * アセンブリ言語で"hello"
     * ファイルサイズの縮小
         * vaxstrip
     * バイナリダンプ
