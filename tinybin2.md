@@ -272,6 +272,63 @@ $ hexdump -C a.out
 それでは、仮想マシン作成の第一歩として、16進数とアスキーコードでバイナリダンプするプログラムを作ってみましょう。
 バイナリファイルのbyte列をそのまま読み込み、16byteごとにバイナリの位置と16進数表記のバイナリの内容、アスキーコードに変換した値を出力してください。
 
+javaでの実装例
+```java
+import java.io.File;
+import java.io.IOException;
+
+public class BinDump {
+
+    public static void main(String[] args){
+  	
+    	//a.out
+    	byte[] aout = null;
+    	
+    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
+    	try {
+			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+    	
+    	//出力
+    	int i;
+    	for(i=0; i<aout.length; i++){
+    		//バイナリの位置
+    		if(i%16 == 0) System.out.printf("%08x ", i);
+    		//バイナリの内容
+    		System.out.printf("%02x ", aout[i]);
+    		//アスキーコード出力
+    		if(i%16 == 15){
+        		printascii(aout, i);
+    		}
+    	}
+    	
+    	if((i-1)%16 < 15){
+    		//最終行の出力位置合わせ
+    		for(int k=(i-1)%16; k<15; k++){
+				System.out.print("   ");
+    		}
+    		//アスキーコード出力
+    		printascii(aout, i-1);
+    	}
+    }
+    
+    public static void printascii(byte[] aout, int i){
+		System.out.print("|");
+		//byteの値が0x25以降の場合は文字に変換して出力、それ以外の場合は.を出力
+		for(int j=i%16; j>-1; j--){
+			if(0x25 <= aout[i-j]){
+				System.out.printf("%s", (char)aout[i-j]);
+			}else{
+				System.out.print(".");
+			}
+		}
+		System.out.print("|\n");
+    }
+}
+```
+
 ## メモリダンプ
 
 ### メモリマップ
