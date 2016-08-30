@@ -114,7 +114,7 @@ syms  = 00000000, entry = 00000000, trsize = 00000000, drsize = 00000000
 従って、開発時にはデバッグのためシンボルを付けておき、完成品をバイナリ配布する際には、ファイルサイズを縮小するためシンボルを取り除く運用方法が一般的です。
 また、ソース非公開の商用製品の場合、内部構造を解析されにくくする意図もあります。
 
-シンボル情報は重要な情報ではありますが、ファイルサイズが大きくなるため、仮想マシンで実行する上ではシンボル情報がない方が扱いやすいシーンが多いでしょう。
+シンボル情報は重要な情報ではありますが、ファイルサイズが大きくなるため、仮想マシンでバイナリを実行する上ではシンボル情報がない方が扱いやすいシーンが多いでしょう。
 そのため、シンボル情報を削除してファイルサイズを縮小したバイナリを作成します。
 
 ### vaxnm
@@ -208,7 +208,7 @@ $ vaxnm a_c.out
 さきほどの簡単なバイナリに比べて、多くのシンボルが埋め込まれています。
 例えば、main関数がメモリのどこにあるのかを調べようとした場合、逆アセンブル結果からアセンブリの内容を解読するのではなく、シンボル情報から調べればすぐにメモリの0x3c番地であることがわかります。
 
-これからはじまるバイナリの分析でもシンボル情報は重要です。
+これからはじまる仮想マシンの作成でもシンボル情報は重要な情報です。
 適宜、a.outのシンボル情報を参照するので、シンボル情報は保存しておきましょう。
 
 ### vaxstrip
@@ -241,11 +241,13 @@ nm: a.out-- no name list
 
 ## バイナリダンプ
 
-次に、バイナリの内容を表示するプログラムを使います。
+仮想マシンを作成する第一段階として、バイナリの内容を表示するプログラムを作ってみましょう。
 このバイナリの内容を表示することを**バイナリダンプ**と言います。
 16進数で表示した場合、バイナリエディタでの表示と同じものになります。
 
 ### hexdump
+
+まず、お手本となるバイナリダンプを出力します。
 
 バイナリの内容を表示するためには、**hexdump**コマンドを使います。
 hexdumpに-Cオプションを付けることで16進数とアスキーコードで表示することができます。
@@ -278,8 +280,17 @@ $ hexdump -C a.out
 
 ### 作ってみよう
 
-それでは、仮想マシン作成の第一歩として、16進数とアスキーコードでバイナリダンプするプログラムを作ってみましょう。
-バイナリファイルのbyte列をそのまま読み込み、16byteごとにバイナリの位置と16進数表記のバイナリの内容、アスキーコードに変換した値を出力してください。
+それでは、16進数とアスキーコードでバイナリダンプするプログラムを作ってみましょう。
+
+どのような作り方をしても良いのですが、以下に作り方の一例を示します。
+
+1. 最初に、a.outをjava.nio.file.Files.readAllBytes()を使ってbyte配列として読み込みます。
+
+2. 読み込んだbyte配列を繰り返し文を使って1byteずつ処理していきます。
+
+* 1行は16byte表示なので、繰り返し回数が16で割り切れる場合はバイナリの位置を16進数で表示します。
+* 処理対象のbyteを16進数で出力します。
+* 16で割った場合にあまりが15の場合はアスキー文字列を表示します。
 
 javaでの実装例
 ```java
@@ -289,58 +300,73 @@ import java.io.IOException;
 public class BinDump {
 
     public static void main(String[] args){
-  	
-    	//a.out
-    	byte[] aout = null;
-    	
-    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
-    	try {
-			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-    	
-    	//出力
-    	int i;
-    	for(i=0; i<aout.length; i++){
-    		//バイナリの位置
-    		if(i%16 == 0) System.out.printf("%08x ", i);
-    		//バイナリの内容
-    		System.out.printf("%02x ", aout[i]);
-    		//アスキーコード出力
-    		if(i%16 == 15){
-        		printascii(aout, i);
-    		}
-    	}
-    	
-    	if((i-1)%16 < 15){
-    		//最終行の出力位置合わせ
-    		for(int k=(i-1)%16; k<15; k++){
-				System.out.print("   ");
-    		}
-    		//アスキーコード出力
-    		printascii(aout, i-1);
-    	}
+    
+        byte[] aout = null; //a.outを格納する変数
+    
+        //a.outからすべてのバイトを読み取り、byte配列に読み込む
+        try {
+            aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        
+        printBin(aout, 0, aout.length);
     }
     
-    public static void printascii(byte[] aout, int i){
-		System.out.print("|");
-		//byteの値が0x25以降の場合は文字に変換して出力、それ以外の場合は.を出力
-		for(int j=i%16; j>-1; j--){
-			if(0x25 <= aout[i-j]){
-				System.out.printf("%s", (char)aout[i-j]);
-			}else{
-				System.out.print(".");
-			}
-		}
-		System.out.print("|\n");
+    /*
+     * バイナリを出力する関数
+     */
+    public static void printBin(byte[] b,int start,int end){
+
+        StringBuffer c = new StringBuffer(); //アスキー文字を格納する変数
+
+        int i;
+        for(i=start;i<end;i++) {
+            //バイナリの位置（16進数表記）
+            if(i%16 == 0) System.out.printf("%08x ",i);
+            //バイナリの内容（16進数表記）
+            System.out.printf("%02x ",b[i]);
+            
+            //制御文字の場合は"."、制御文字以外の場合はアスキー文字に変換した文字をセット
+            if(b[i] < 33 || b[i] > 126){
+                c.append(".");
+            }else{
+                c.append((char)b[i]);
+            }
+
+            //バイナリのそれぞれのbyteをアスキーコードに変換したもの
+            if(i%16 == 15){
+                printChar(c);
+            }
+        }
+
+        //最終行が15byte以下の場合
+        if(((i-1)%16) < 15){
+        
+            //表示位置を合わせるために空白で埋める
+            for(;((i-1)%16)<15;i++){
+                System.out.print("   ");
+            }
+
+        //バイナリのそれぞれのbyteをアスキーコードに変換したもの
+            printChar(c);
+        }
+    }
+    
+    /*
+     * バイナリのそれぞれのbyteをアスキーコードに変換したものを出力する関数
+     */
+    public static void printChar(StringBuffer c){
+        System.out.print(c);
+        System.out.print("\n");
+        c.delete(0, c.length());
     }
 }
 ```
 
 ## メモリダンプ
 
-次に、バイナリがどのようにメモリに読み込まれるのかを見てみましょう。
+次に、バイナリをメモリに読み込む部分を作ります。
 このメモリへの読み込み方を**メモリマップ**と言います。
 
 ### メモリマップ
@@ -379,11 +405,15 @@ dataセクションはtextセクションの直後の0x200で割り切れる番�
 
 javaでの実装例
 ```java
+import java.io.File;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.Arrays;
+
 public class FileDump {
+
     public static void main(String[] args){
-    	/*
-    	 * a.outのファイルの構成
-    	 */
     	//a.out
     	byte[] aout = null;
     	
@@ -391,7 +421,7 @@ public class FileDump {
     	try {
 			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
 		} catch (IOException e) {
-			System.exit(0);
+			e.printStackTrace();
 		}
         
     	//headerのサイズ
@@ -399,10 +429,10 @@ public class FileDump {
     	//header(a.outの0byte～32byte)
     	byte header[] = Arrays.copyOfRange(aout,0,headerSize);
     	
-    	//textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
-    	int textSize = header[7] << 12 | header[6] << 8 | header[5] << 4 | header[4];
-    	//dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
-    	int dataSize = header[11] << 12 | header[10] << 8 | header[9] << 4 | header[8];
+        //textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
+        int textSize = get4byte(Arrays.copyOfRange(header,4,8));
+        //dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
+        int dataSize = get4byte(Arrays.copyOfRange(header,8,12));
     	
     	//textセグメント(a.outの33byte+textセグメントのサイズ)
     	byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
@@ -432,7 +462,14 @@ public class FileDump {
     	//出力
     	print(mem);
     }
-
+    
+    /*
+     * 4byteをリトルエンディアンで取得
+     */
+    public static int get4byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+    
     /*
      * 出力用関数
      */
@@ -524,12 +561,131 @@ a.outのdataセクションは0x200からはじまるので、その先頭の変
 
 ![実行ファイルとメモリ](https://dl.dropboxusercontent.com/u/70189406/f-m.png)
 
-このように、メモリダンプを使うと、バイナリに書かれている命令や変数がメモリのどの番地に読み込まれているかがわかります。
-これは逆アセンブルした結果を分析するときに役立ちます。
-
 ### 作ってみよう
 
-【問1-2:20分】メモリに読み込んだ状態をバイナリダンプするプログラムを作ってください。
+バイナリをメモリに読み込み、メモリダンプを出力するプログラムを作ってみましょう。
+
+```java
+import java.io.File;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.Arrays;
+
+public class MemoryDump {
+
+    public static void main(String[] args){
+
+        byte[] aout = null; //a.outを格納する変数
+        
+        //a.outからすべてのバイトを読み取り、byte配列に読み込む
+        try {
+            aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        //headerのサイズ
+        int headerSize = 32;
+        //header(a.outの0byte～32byte)
+        byte header[] = Arrays.copyOfRange(aout,0,headerSize);
+        
+        //textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
+        int textSize = get4byte(Arrays.copyOfRange(header,4,8));
+        //dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
+        int dataSize = get4byte(Arrays.copyOfRange(header,8,12));
+        
+        //textセグメント(a.outの33byte+textセグメントのサイズ)
+        byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
+        //dataセグメント
+        byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
+        
+        //ヘッダ出力
+        System.out.printf("magic  = %08x, ",get4byte(Arrays.copyOfRange(header,0,4)));
+        System.out.printf("text   = %08x, ",get4byte(Arrays.copyOfRange(header,4,8)));
+        System.out.printf("data   = %08x, ",get4byte(Arrays.copyOfRange(header,8,12)));
+        System.out.printf("bss    = %08x\n",get4byte(Arrays.copyOfRange(header,12,16)));
+        System.out.printf("syms   = %08x, ",get4byte(Arrays.copyOfRange(header,16,20)));
+        System.out.printf("entry  = %08x, ",get4byte(Arrays.copyOfRange(header,20,24)));
+        System.out.printf("trsize = %08x, ",get4byte(Arrays.copyOfRange(header,24,28)));
+        System.out.printf("drsize = %08x\n",get4byte(Arrays.copyOfRange(header,28,32)));
+        
+        /*
+         * a.outのメモリ配置
+         */
+        //メモリ上のtextセグメントのサイズ
+        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
+        //メモリ上のdataセグメントのサイズ
+        int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
+        
+        //メモリ
+        byte mem[] = new byte[textSizeMem + dataSizeMem];
+        //a.outのtextセグメントをメモリに格納する
+        System.arraycopy(text,0,mem,0,text.length);
+        //a.outのdataセグメントをメモリに格納する
+        System.arraycopy(data,0,mem,textSizeMem,data.length);
+        
+        System.out.print(".text\n");
+        printBin(mem,0,text.length);
+        System.out.print(".data\n");
+        printBin(mem,textSizeMem,textSizeMem+data.length);
+    }
+
+    /*
+     * 4byteをリトルエンディアンで取得
+     */
+    public static int get4byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+
+    /*
+     * バイナリを出力する関数
+     */
+    public static void printBin(byte[] b,int start,int end){
+
+        StringBuffer c = new StringBuffer(); //アスキー文字を格納する変数
+
+        int i;
+        for(i=start;i<end;i++) {
+            //バイナリの位置（16進数表記）
+            if(i%16 == 0) System.out.printf("%08x ",i);
+            //バイナリの内容（16進数表記）
+            System.out.printf("%02x ",b[i]);
+            //制御文字の場合は"."、制御文字以外の場合はアスキー文字に変換した文字をセット
+            if(b[i] < 33 || b[i] > 126){
+                c.append(".");
+            }else{
+                c.append((char)b[i]);
+            }
+
+            //バイナリのそれぞれのbyteをアスキーコードに変換したもの
+            if(i%16 == 15){
+                printChar(c);
+            }
+        }
+
+        //最終行が15byte以下の場合
+        if(((i-1)%16) < 15){
+        
+            //表示位置を合わせるために空白で埋める
+            for(;((i-1)%16)<15;i++){
+                System.out.print("   ");
+            }
+            //バイナリのそれぞれのbyteをアスキーコードに変換したもの
+            printChar(c);
+        }
+    }
+
+    /*
+     * バイナリのそれぞれのbyteをアスキーコードに変換したものを出力する関数
+     */
+    public static void printChar(StringBuffer c){
+        System.out.print(c);
+        System.out.print("\n");
+        c.delete(0, c.length());
+    }
+}
+```
 
 ## 逆アセンブラ
 
