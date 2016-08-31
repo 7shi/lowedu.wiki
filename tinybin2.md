@@ -943,10 +943,6 @@ $4とapに格納されている値を引数として、カーネルに対して�
 ![chmk, $0](https://dl.dropboxusercontent.com/u/70189406/hikaku3_2.png)
 
 
-### 作ってみよう
-
-【問2-1:1時間】逆アセンブラを作ってください。（vaxdis a.out 相当）
-
 ## バイナリの実行
 
 ### vaxrun
