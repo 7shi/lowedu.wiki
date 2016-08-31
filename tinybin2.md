@@ -305,7 +305,7 @@ public class BinDump {
     
         //a.outからすべてのバイトを読み取り、byte配列に読み込む
         try {
-            aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+            aout = java.nio.file.Files.readAllBytes(Paths.get(args[0]));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -405,82 +405,7 @@ dataセクションはtextセクションの直後の0x200で割り切れる番�
 
 javaでの実装例
 ```java
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Arrays;
 
-public class FileDump {
-
-    public static void main(String[] args){
-    	//a.out
-    	byte[] aout = null;
-    	
-    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
-    	try {
-			aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-        
-    	//headerのサイズ
-    	int headerSize = 32;
-    	//header(a.outの0byte～32byte)
-    	byte header[] = Arrays.copyOfRange(aout,0,headerSize);
-    	
-        //textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
-        int textSize = get4byte(Arrays.copyOfRange(header,4,8));
-        //dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
-        int dataSize = get4byte(Arrays.copyOfRange(header,8,12));
-    	
-    	//textセグメント(a.outの33byte+textセグメントのサイズ)
-    	byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
-    	//dataセグメント
-    	byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
-    	
-    	//出力
-    	print(header);
-    	print(text);
-    	print(data);
-    	
-    	/*
-    	 * a.outのメモリ配置
-    	 */
-    	//メモリ上のtextセグメントのサイズ
-    	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
-    	//メモリ上のdataセグメントのサイズ
-    	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
-    	
-    	//メモリ
-    	byte mem[] = new byte[textSizeMem + dataSizeMem];
-    	//a.outのtextセグメントをメモリに格納する
-    	System.arraycopy(text,0,mem,0,text.length);
-    	//a.outのdataセグメントをメモリに格納する
-    	System.arraycopy(data,0,mem,textSizeMem,data.length);
-
-    	//出力
-    	print(mem);
-    }
-    
-    /*
-     * 4byteをリトルエンディアンで取得
-     */
-    public static int get4byte(byte[] b){
-        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
-    }
-    
-    /*
-     * 出力用関数
-     */
-    public static void print(byte[] b){
-    	for(int i=0;i<b.length;i++){
-   	    	if(i%16 == 0) System.out.print("\n");
-   	    	System.out.printf("%02x ",b[i]);
-    	}
-    	System.out.print("\n");
-    }
-}
 ```
 
 ※Arrays.copyOfRange(byte[] original, int from, int to)
@@ -566,10 +491,10 @@ a.outのdataセクションは0x200からはじまるので、その先頭の変
 バイナリをメモリに読み込み、メモリダンプを出力するプログラムを作ってみましょう。
 
 ```java
-import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.file.Paths;
 import java.util.Arrays;
 
 public class MemoryDump {
@@ -577,58 +502,45 @@ public class MemoryDump {
     public static void main(String[] args){
 
         byte[] aout = null; //a.outを格納する変数
-        
+
         //a.outからすべてのバイトを読み取り、byte配列に読み込む
         try {
-            aout = java.nio.file.Files.readAllBytes((new File("a.out")).toPath());
+            aout = java.nio.file.Files.readAllBytes(Paths.get(args[0]));
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        //headerのサイズ
-        int headerSize = 32;
-        //header(a.outの0byte～32byte)
-        byte header[] = Arrays.copyOfRange(aout,0,headerSize);
-        
-        //textセグメントのサイズ(headerの4byte～7byte(リトルエンディアン))
-        int textSize = get4byte(Arrays.copyOfRange(header,4,8));
-        //dataセグメントのサイズ(headerの8byte～11byte(リトルエンディアン))
-        int dataSize = get4byte(Arrays.copyOfRange(header,8,12));
-        
-        //textセグメント(a.outの33byte+textセグメントのサイズ)
-        byte text[] = Arrays.copyOfRange(aout,headerSize,headerSize+textSize);
-        //dataセグメント
-        byte data[] = Arrays.copyOfRange(aout,headerSize+textSize,headerSize+textSize+dataSize);
-        
+        int headerSize = 32; //headerのサイズ
+        byte header[] = Arrays.copyOfRange(aout, 0,headerSize); //header(a.outの0byte～32byte)
+
+        int magicNum  = get4byte(Arrays.copyOfRange(header, 0, 4)); //マジックナンバー(headerの0byte～6byte(リトルエンディアン))
+        int textSize  = get4byte(Arrays.copyOfRange(header, 4, 8)); //textセクションのサイズ(headerの4byte～7byte(リトルエンディアン))
+        int dataSize  = get4byte(Arrays.copyOfRange(header, 8, 12)); //dataセクションのサイズ(headerの8byte～11byte(リトルエンディアン))
+        int bssSize   = get4byte(Arrays.copyOfRange(header, 12, 16)); //bssセクションのサイズ(headerの12byte～15byte(リトルエンディアン))
+        int symsSize  = get4byte(Arrays.copyOfRange(header, 16, 20)); //シンボルテーブルのサイズ(headerの16byte～19byte(リトルエンディアン))
+        int entryAddr = get4byte(Arrays.copyOfRange(header, 20, 24)); //プログラムの実行開始アドレス(headerの20byte～23byte(リトルエンディアン))
+        int trSize    = get4byte(Arrays.copyOfRange(header, 24, 28)); //テキスト再配置情報のサイズ(headerの24byte～27byte(リトルエンディアン))
+        int drSize    = get4byte(Arrays.copyOfRange(header, 28, 32)); //データ再配置情報のサイズ(headerの28byte～31byte(リトルエンディアン))
+
         //ヘッダ出力
-        System.out.printf("magic  = %08x, ",get4byte(Arrays.copyOfRange(header,0,4)));
-        System.out.printf("text   = %08x, ",get4byte(Arrays.copyOfRange(header,4,8)));
-        System.out.printf("data   = %08x, ",get4byte(Arrays.copyOfRange(header,8,12)));
-        System.out.printf("bss    = %08x\n",get4byte(Arrays.copyOfRange(header,12,16)));
-        System.out.printf("syms   = %08x, ",get4byte(Arrays.copyOfRange(header,16,20)));
-        System.out.printf("entry  = %08x, ",get4byte(Arrays.copyOfRange(header,20,24)));
-        System.out.printf("trsize = %08x, ",get4byte(Arrays.copyOfRange(header,24,28)));
-        System.out.printf("drsize = %08x\n",get4byte(Arrays.copyOfRange(header,28,32)));
+        System.out.printf("magic  = %08x, text   = %08x, data   = %08x, bss    = %08x\n", magicNum, textSize, dataSize, bssSize);
+        System.out.printf("syms   = %08x, entry  = %08x, trsize = %08x, drsize = %08x\n", symsSize, entryAddr, trSize, drSize);
         
-        /*
-         * a.outのメモリ配置
-         */
-        //メモリ上のtextセグメントのサイズ
-        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200);
-        //メモリ上のdataセグメントのサイズ
-        int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200);
-        
-        //メモリ
-        byte mem[] = new byte[textSizeMem + dataSizeMem];
+        Memory memory = new Memory(); //メモリ
+
+        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセグメントのサイズ
+
         //a.outのtextセグメントをメモリに格納する
-        System.arraycopy(text,0,mem,0,text.length);
+        memory.loadToMemory(aout, headerSize, 0, textSize);
         //a.outのdataセグメントをメモリに格納する
-        System.arraycopy(data,0,mem,textSizeMem,data.length);
-        
+        memory.loadToMemory(aout, headerSize + textSize, textSizeMem,dataSize);
+
+        //textセクション出力
         System.out.print(".text\n");
-        printBin(mem,0,text.length);
+        printBin(memory.getMemory(),0,textSize);
+        //dataセクション出力
         System.out.print(".data\n");
-        printBin(mem,textSizeMem,textSizeMem+data.length);
+        printBin(memory.getMemory(),textSizeMem,textSizeMem+dataSize);
     }
 
     /*
@@ -666,7 +578,7 @@ public class MemoryDump {
 
         //最終行が15byte以下の場合
         if(((i-1)%16) < 15){
-        
+
             //表示位置を合わせるために空白で埋める
             for(;((i-1)%16)<15;i++){
                 System.out.print("   ");
@@ -683,6 +595,22 @@ public class MemoryDump {
         System.out.print(c);
         System.out.print("\n");
         c.delete(0, c.length());
+    }
+}
+
+class Memory{
+    static byte[] memory;
+
+    Memory(){
+        memory = new byte[65536];
+    }
+
+    void loadToMemory(byte[] src, int srcPos,int destPos, int length){
+        System.arraycopy(src,srcPos,memory,destPos,length);
+    }
+    
+    byte[] getMemory(){
+    	return memory;
     }
 }
 ```
