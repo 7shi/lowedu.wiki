@@ -405,7 +405,87 @@ dataセクションはtextセクションの直後の0x200で割り切れる番�
 
 javaでの実装例
 ```java
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.file.Paths;
+import java.util.Arrays;
 
+public class FileDump {
+
+    public static void main(String[] args){
+    	//a.out
+    	byte[] aout = null;
+    	
+    	//a.outからすべてのバイトを読み取り、byte配列に読み込む
+    	try {
+    		aout = java.nio.file.Files.readAllBytes(Paths.get(args[0]));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+        
+        int headerSize = 32; //headerのサイズ
+        byte header[] = Arrays.copyOfRange(aout, 0,headerSize); //header(a.outの0byte～32byte)
+
+        //ヘッダ出力
+        for(int i=0; i<header.length;i++){
+        	System.out.printf("%02x ", header[i]);
+        	if(i%16 == 15) System.out.print("\n");
+        }
+
+        int textSize  = get4byte(Arrays.copyOfRange(header, 4, 8)); //textセクションのサイズ(headerの4byte～7byte(リトルエンディアン))
+        int dataSize  = get4byte(Arrays.copyOfRange(header, 8, 12)); //dataセクションのサイズ(headerの8byte～11byte(リトルエンディアン))
+    	
+    	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセクションのサイズ
+    	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200); //メモリ上のdataセクションのサイズ
+    	
+        Memory memory = new Memory(textSizeMem+dataSizeMem); //メモリ
+        
+        //a.outのtextセグメントをメモリに格納する
+        memory.loadToMemory(aout, headerSize, 0, textSize);
+        //a.outのdataセグメントをメモリに格納する
+        memory.loadToMemory(aout, headerSize + textSize, textSizeMem,dataSize);
+
+    	//メモリを出力
+        for(int i=0; i<memory.getMemory().length;i++){
+        	System.out.printf("%02x ", memory.getMemory()[i]);
+        	if(i%16 == 15) System.out.print("\n");
+        }
+    }
+    
+    /*
+     * 4byteをリトルエンディアンで取得
+     */
+    public static int get4byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+    
+    /*
+     * 出力用関数
+     */
+    public static void print(byte[] b){
+    	for(int i=0;i<b.length;i++){
+   	    	if(i%16 == 0) System.out.print("\n");
+   	    	System.out.printf("%02x ",b[i]);
+    	}
+    	System.out.print("\n");
+    }
+}
+class Memory{
+    static byte[] memory;
+
+    Memory(int size){
+        memory = new byte[size];
+    }
+
+    void loadToMemory(byte[] src, int srcPos,int destPos, int length){
+        System.arraycopy(src,srcPos,memory,destPos,length);
+    }
+    
+    byte[] getMemory(){
+    	return memory;
+    }
+}
 ```
 
 ※Arrays.copyOfRange(byte[] original, int from, int to)
@@ -526,9 +606,10 @@ public class MemoryDump {
         System.out.printf("magic  = %08x, text   = %08x, data   = %08x, bss    = %08x\n", magicNum, textSize, dataSize, bssSize);
         System.out.printf("syms   = %08x, entry  = %08x, trsize = %08x, drsize = %08x\n", symsSize, entryAddr, trSize, drSize);
         
-        Memory memory = new Memory(); //メモリ
+        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセクションのサイズ
+        int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200); //メモリ上のdataセクションのサイズ
 
-        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセグメントのサイズ
+        Memory memory = new Memory(textSizeMem+dataSizeMem); //メモリ
 
         //a.outのtextセグメントをメモリに格納する
         memory.loadToMemory(aout, headerSize, 0, textSize);
@@ -601,8 +682,8 @@ public class MemoryDump {
 class Memory{
     static byte[] memory;
 
-    Memory(){
-        memory = new byte[65536];
+    Memory(int size){
+        memory = new byte[size];
     }
 
     void loadToMemory(byte[] src, int srcPos,int destPos, int length){
