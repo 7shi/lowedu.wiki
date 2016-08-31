@@ -413,6 +413,8 @@ import java.util.Arrays;
 
 public class FileDump {
 
+	static Memory memory; //メモリ
+	
     public static void main(String[] args){
     	//a.out
     	byte[] aout = null;
@@ -439,7 +441,7 @@ public class FileDump {
     	int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセクションのサイズ
     	int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200); //メモリ上のdataセクションのサイズ
     	
-        Memory memory = new Memory(textSizeMem+dataSizeMem); //メモリ
+        memory = new Memory(textSizeMem+dataSizeMem); //メモリ
         
         //a.outのtextセグメントをメモリに格納する
         memory.loadToMemory(aout, headerSize, 0, textSize);
@@ -579,6 +581,8 @@ import java.util.Arrays;
 
 public class MemoryDump {
 
+	static Memory memory; //メモリ
+	
     public static void main(String[] args){
 
         byte[] aout = null; //a.outを格納する変数
@@ -609,7 +613,7 @@ public class MemoryDump {
         int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセクションのサイズ
         int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200); //メモリ上のdataセクションのサイズ
 
-        Memory memory = new Memory(textSizeMem+dataSizeMem); //メモリ
+        memory = new Memory(textSizeMem+dataSizeMem); //メモリ
 
         //a.outのtextセグメントをメモリに格納する
         memory.loadToMemory(aout, headerSize, 0, textSize);
@@ -702,6 +706,129 @@ class Memory{
 
 ### vaxdis
 
+
+### 作ってみよう
+
+```java
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.file.Paths;
+import java.util.Arrays;
+
+public class Disasm {
+	
+	static Memory memory; //メモリ
+	static int pc; //PC
+	
+	public static void main(String[] args){
+
+        byte[] aout = null; //a.outを格納する変数
+
+        //a.outからすべてのバイトを読み取り、byte配列に読み込む
+        try {
+            aout = java.nio.file.Files.readAllBytes(Paths.get(args[0]));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        int headerSize = 32; //headerのサイズ
+        byte header[] = Arrays.copyOfRange(aout, 0,headerSize); //header(a.outの0byte～32byte)
+
+        int magicNum  = get4byte(Arrays.copyOfRange(header, 0, 4)); //マジックナンバー(headerの0byte～6byte(リトルエンディアン))
+        int textSize  = get4byte(Arrays.copyOfRange(header, 4, 8)); //textセクションのサイズ(headerの4byte～7byte(リトルエンディアン))
+        int dataSize  = get4byte(Arrays.copyOfRange(header, 8, 12)); //dataセクションのサイズ(headerの8byte～11byte(リトルエンディアン))
+        int bssSize   = get4byte(Arrays.copyOfRange(header, 12, 16)); //bssセクションのサイズ(headerの12byte～15byte(リトルエンディアン))
+        int symsSize  = get4byte(Arrays.copyOfRange(header, 16, 20)); //シンボルテーブルのサイズ(headerの16byte～19byte(リトルエンディアン))
+        int entryAddr = get4byte(Arrays.copyOfRange(header, 20, 24)); //プログラムの実行開始アドレス(headerの20byte～23byte(リトルエンディアン))
+        int trSize    = get4byte(Arrays.copyOfRange(header, 24, 28)); //テキスト再配置情報のサイズ(headerの24byte～27byte(リトルエンディアン))
+        int drSize    = get4byte(Arrays.copyOfRange(header, 28, 32)); //データ再配置情報のサイズ(headerの28byte～31byte(リトルエンディアン))
+
+        //ヘッダ出力
+        System.out.printf("magic  = %08x, text   = %08x, data   = %08x, bss    = %08x\n", magicNum, textSize, dataSize, bssSize);
+        System.out.printf("syms   = %08x, entry  = %08x, trsize = %08x, drsize = %08x\n", symsSize, entryAddr, trSize, drSize);
+        
+        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセクションのサイズ
+        int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200); //メモリ上のdataセクションのサイズ
+
+        memory = new Memory(textSizeMem+dataSizeMem); //メモリを初期化
+
+        //a.outのtextセグメントをメモリに格納する
+        memory.loadToMemory(aout, headerSize, 0, textSize);
+        //a.outのdataセグメントをメモリに格納する
+        memory.loadToMemory(aout, headerSize + textSize, textSizeMem,dataSize);
+
+        pc = 0; //PCを初期化
+        while(pc<textSize){
+        	System.out.printf("%08x: ", pc);
+        	switch(fetch()){
+            case (byte)0x0:
+            	switch(fetch()){
+            	case (byte)0x0:
+            		System.out.print("               .word 0\n");
+                	break;
+            	}
+                break;
+            case (byte) 0xd0:
+            	switch(fetch()){
+            	case (byte) 0x8f:
+            		int srcOprnd = get8byte(Arrays.copyOfRange(memory.getMemory(), pc, pc+4));
+            		for(int i=0; i<4; i++) fetch();
+            		switch(fetch()){
+            		case (byte) 0x5c:
+            			System.out.printf("movl $0x%x,ap\n",srcOprnd);
+            		}
+                	break;
+            	}
+            	break;
+            case (byte) 0xbc:
+            	int srcOprnd = fetch();
+           		System.out.printf("               chmk $%d\n", srcOprnd);
+               	break;
+            }
+        }
+    }
+
+	/*
+	 * メモリからフェッチ
+	 */
+    public static byte fetch(){
+    	byte fetchByte = memory.getMemory()[pc];
+    	pc++;
+    	System.out.printf("%02x ", fetchByte);
+    	return fetchByte;
+    }
+    
+    /*
+     * 4byteをリトルエンディアンで取得
+     */
+    public static int get4byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+
+    /*
+     * 8byteをリトルエンディアンで取得
+     */
+    public static int get8byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+}
+class Memory{
+    static byte[] memory;
+
+    Memory(int size){
+        memory = new byte[size];
+    }
+
+    void loadToMemory(byte[] src, int srcPos,int destPos, int length){
+        System.arraycopy(src,srcPos,memory,destPos,length);
+    }
+    
+    byte[] getMemory(){
+    	return memory;
+    }
+}
+```
 
 ### C言語のソースコードとアセンブリ言語のソースコード
 
