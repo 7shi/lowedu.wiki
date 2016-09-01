@@ -725,31 +725,41 @@ syms  = 00000000, entry = 00000000, trsize = 00000000, drsize = 00000000
 00000012: bc 01                    chmk $1
 ```
 
-1. 0番地
+①0x0番地
 
 * 00 00 ⇒ .word 0
 
 これは、00 00と並んでいる場合に.word 0と変換しているようです。
+.word 0はメモリの割り付けの表現なので、アセンブリ言語では0番地に1ワード分0を設定するという意味になっています。
 
-実際には.word 0はメモリの割り付けの表現なので、アセンブリ言語で0番地に1ワード分0を設定するという意味になっています。
-
-2. 0x2番地と0xb番地
+②0x2番地と0xb番地
 
 * d0 8f 00 02 00 00 5c ⇒ movl $0x200,ap
-* d0 8f 10 02 00 00 5c ⇒ movl $0x200,ap
+* d0 8f 10 02 00 00 5c ⇒ movl $0x210,ap
 
-3. 0x9番地と0x12番地
+この2つの命令には法則性がありそうです。
+2つを見比べてみると、d0 8fはmovlを示し、その次の4byteがオペランドの1つ目、5cがapを指しているように推測できます。
+
+オペランドの1つ目を指していると思われる00 02 00 00と10 02 00 00はリトルエンディアンで、これをビッグエンディアンに書き直せば、それぞれ00 00 02 00、00 00 02 10となります。
+これをアセンブリ言語で表すと、$0x200、$0x210となり、オペランドの1つ目と一致します。
+
+③0x9番地と0x12番地
 
 * bc 04 ⇒ chmk $4
 * bc 01 ⇒ chmk $1
 
+この2つの命令にも法則性が見えます。
 
+どうやら、bcがchmkを表し、その次の1byteがオペランドを表しているように見えます。
+
+実際の仕様は後で確認することとして、まずは、この解釈で逆アセンブラを書いてみましょう。
 
 ### 作ってみよう
 
-逆アセンブラを作ってみましょう。
-
 以下に例を示します。
+
+機械語をアセンブリ言語に翻訳する条件分岐は、if文ではなくswitch文で書いています。
+これは、switch文で表すような分岐が多い条件は、javaのコンパイラが最適化してif文よりも高速に動作することが多いためです。
 
 ```java
 import java.io.IOException;
@@ -802,20 +812,32 @@ public class Disasm {
 
         pc = 0; //PCを初期化
         while(pc<textSize){
+        	
+        	//メモリアドレスを出力
         	System.out.printf("%08x: ", pc);
+        	
+        	//PCが指しているアドレスの値を取得してその内容によって分岐
         	switch(fetch()){
             case (byte)0x0:
+            	
+            	//PCが指しているアドレスの値を取得してその内容によって分岐
             	switch(fetch()){
             	case (byte)0x0:
             		System.out.print("               .word 0\n");
                 	break;
             	}
                 break;
+
             case (byte) 0xd0:
+            	
+            	//PCが指しているアドレスの値を取得してその内容によって分岐
             	switch(fetch()){
             	case (byte) 0x8f:
+            		//PCが指しているアドレスの値をロング型のオペランドとして取得
             		int srcOprnd = get8byte(Arrays.copyOfRange(memory.getMemory(), pc, pc+4));
             		for(int i=0; i<4; i++) fetch();
+            		
+                	//PCが指しているアドレスの値を取得してその内容によって分岐
             		switch(fetch()){
             		case (byte) 0x5c:
             			System.out.printf("movl $0x%x,ap\n",srcOprnd);
@@ -823,7 +845,10 @@ public class Disasm {
                 	break;
             	}
             	break;
+
             case (byte) 0xbc:
+            	
+            	//PCが指しているアドレスの値をオペランドとして取得
             	int srcOprnd = fetch();
            		System.out.printf("               chmk $%d\n", srcOprnd);
                	break;
@@ -835,7 +860,9 @@ public class Disasm {
 	 * メモリからフェッチ
 	 */
     public static byte fetch(){
+    	//PCが指しているアドレスから1byte取得
     	byte fetchByte = memory.getMemory()[pc];
+    	//PCを1アドレス進める
     	pc++;
     	System.out.printf("%02x ", fetchByte);
     	return fetchByte;
@@ -855,6 +882,7 @@ public class Disasm {
         return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
     }
 }
+
 class Memory{
     static byte[] memory;
 
@@ -871,6 +899,11 @@ class Memory{
     }
 }
 ```
+
+## バイナリの実行
+
+最後に、バイナリを実行するプログラムを書いてみましょう。
+これが、最初に作成する簡単な仮想マシンになります。
 
 ### C言語のソースコードとアセンブリ言語のソースコード
 
@@ -985,9 +1018,7 @@ $4とapに格納されている値を引数として、カーネルに対して�
 ![chmk, $0](https://dl.dropboxusercontent.com/u/70189406/hikaku3_2.png)
 
 
-## バイナリの実行
 
-### vaxrun
 
 ### 作ってみよう
 
