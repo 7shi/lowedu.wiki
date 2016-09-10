@@ -850,11 +850,12 @@ public class Disasm {
             	
             	//PCが指しているアドレスの値を取得してその内容によって分岐
             	switch(fetch()){
-            	case (byte) 0x0:
+            	case (byte) 0x1:
                		System.out.printf("               chmk $0\n");
             		break;
             	case (byte) 0x4:
                		System.out.printf("               chmk $4\n");
+                        break;
             	}
                	break;
             }
