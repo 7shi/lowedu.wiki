@@ -1181,7 +1181,6 @@ public class VirtualMachine {
 	
 	static Memory memory; //メモリ
 	static int pc; //PC
-	static int ap; //AP
 	
 	public static void main(String[] args){
 
@@ -1217,7 +1216,7 @@ public class VirtualMachine {
         memory.loadToMemory(aout, headerSize + textSize, textSizeMem,dataSize);
 
         pc = 0; //PCを初期化
-        ap = 0; //APを初期化
+        int ap = 0; //APを初期化
         while(pc<textSize){
         	
         	//PCが指しているアドレスの値を取得してその内容によって分岐
