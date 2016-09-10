@@ -848,9 +848,14 @@ public class Disasm {
 
             case (byte) 0xbc:
             	
-            	//PCが指しているアドレスの値をオペランドとして取得
-            	int srcOprnd = fetch();
-           		System.out.printf("               chmk $%d\n", srcOprnd);
+            	//PCが指しているアドレスの値を取得してその内容によって分岐
+            	switch(fetch()){
+            	case (byte) 0x0:
+               		System.out.printf("               chmk $0\n");
+            		break;
+            	case (byte) 0x4:
+               		System.out.printf("               chmk $4\n");
+            	}
                	break;
             }
         }
@@ -1232,7 +1237,15 @@ public class VirtualMachine {
             	switch(fetch()){
             	case (byte) 0x8f:
             		//PCが指しているアドレスの値をロング型のオペランドとして取得
-            		ap = get8byte(Arrays.copyOfRange(memory.getMemory(), pc, pc+4));
+            		int srcOprnd = get8byte(Arrays.copyOfRange(memory.getMemory(), pc, pc+4));
+            		for(int i=0; i<4; i++) fetch();
+            		
+                	//PCが指しているアドレスの値を取得してその内容によって分岐
+            		switch(fetch()){
+            		case (byte) 0x5c:
+                		ap = srcOprnd;
+                   	    break;
+            		}
                 	break;
             	}
             	break;
@@ -1289,6 +1302,21 @@ public class VirtualMachine {
      */
     public static int get8byte(byte[] b){
         return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+}
+class Memory{
+    static byte[] memory;
+
+    Memory(int size){
+        memory = new byte[size];
+    }
+
+    void loadToMemory(byte[] src, int srcPos,int destPos, int length){
+        System.arraycopy(src,srcPos,memory,destPos,length);
+    }
+    
+    byte[] getMemory(){
+    	return memory;
     }
 }
 ```
