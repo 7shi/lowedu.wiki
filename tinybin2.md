@@ -1164,4 +1164,131 @@ apに格納されているメモリアドレス（0x210番地）から1ロング
 
 それでは、先ほど作成した逆アセンブラと、上で見てきた解釈をもとにa.outを実行する仮想マシンを作ってみましょう。
 
+```java
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.file.Paths;
+import java.util.Arrays;
 
+public class VirtualMachine {
+	
+	static Memory memory; //メモリ
+	static int pc; //PC
+	static int ap; //AP
+	
+	public static void main(String[] args){
+
+        byte[] aout = null; //a.outを格納する変数
+
+        //a.outからすべてのバイトを読み取り、byte配列に読み込む
+        try {
+            aout = java.nio.file.Files.readAllBytes(Paths.get(args[0]));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        int headerSize = 32; //headerのサイズ
+        byte header[] = Arrays.copyOfRange(aout, 0,headerSize); //header(a.outの0byte～32byte)
+
+        int magicNum  = get4byte(Arrays.copyOfRange(header, 0, 4)); //マジックナンバー(headerの0byte～6byte(リトルエンディアン))
+        int textSize  = get4byte(Arrays.copyOfRange(header, 4, 8)); //textセクションのサイズ(headerの4byte～7byte(リトルエンディアン))
+        int dataSize  = get4byte(Arrays.copyOfRange(header, 8, 12)); //dataセクションのサイズ(headerの8byte～11byte(リトルエンディアン))
+        int bssSize   = get4byte(Arrays.copyOfRange(header, 12, 16)); //bssセクションのサイズ(headerの12byte～15byte(リトルエンディアン))
+        int symsSize  = get4byte(Arrays.copyOfRange(header, 16, 20)); //シンボルテーブルのサイズ(headerの16byte～19byte(リトルエンディアン))
+        int entryAddr = get4byte(Arrays.copyOfRange(header, 20, 24)); //プログラムの実行開始アドレス(headerの20byte～23byte(リトルエンディアン))
+        int trSize    = get4byte(Arrays.copyOfRange(header, 24, 28)); //テキスト再配置情報のサイズ(headerの24byte～27byte(リトルエンディアン))
+        int drSize    = get4byte(Arrays.copyOfRange(header, 28, 32)); //データ再配置情報のサイズ(headerの28byte～31byte(リトルエンディアン))
+
+        int textSizeMem = (textSize + 0x1ff) - ((textSize + 0x1ff) % 0x200); //メモリ上のtextセクションのサイズ
+        int dataSizeMem = (dataSize + 0x1ff) - ((dataSize + 0x1ff) % 0x200); //メモリ上のdataセクションのサイズ
+
+        memory = new Memory(textSizeMem+dataSizeMem); //メモリを初期化
+
+        //a.outのtextセグメントをメモリに格納する
+        memory.loadToMemory(aout, headerSize, 0, textSize);
+        //a.outのdataセグメントをメモリに格納する
+        memory.loadToMemory(aout, headerSize + textSize, textSizeMem,dataSize);
+
+        pc = 0; //PCを初期化
+        ap = 0; //APを初期化
+        while(pc<textSize){
+        	
+        	//PCが指しているアドレスの値を取得してその内容によって分岐
+        	switch(fetch()){
+            case (byte)0x0:
+            	
+            	//PCが指しているアドレスの値を取得してその内容によって分岐
+            	switch(fetch()){
+            	case (byte)0x0:
+            		//特に処理をしない
+                	break;
+            	}
+                break;
+
+            case (byte) 0xd0:
+            	
+            	//PCが指しているアドレスの値を取得してその内容によって分岐
+            	switch(fetch()){
+            	case (byte) 0x8f:
+            		//PCが指しているアドレスの値をロング型のオペランドとして取得
+            		ap = get8byte(Arrays.copyOfRange(memory.getMemory(), pc, pc+4));
+                	break;
+            	}
+            	break;
+
+            case (byte) 0xbc:
+            	
+            	//PCが指しているアドレスの値を取得してその内容によって分岐
+            	switch(fetch()){
+            	case (byte) 0x0:
+            		System.exit(get8byte(Arrays.copyOfRange(memory.getMemory(), ap+4, ap+8)));
+            		break;
+            	case (byte) 0x4:
+            		StringBuffer c = new StringBuffer(); //アスキー文字を格納する変数
+            	    int fd = get8byte(Arrays.copyOfRange(memory.getMemory(), ap+4, ap+8));
+            	    int address = get8byte(Arrays.copyOfRange(memory.getMemory(), ap+8, ap+12));
+            	    int length = get8byte(Arrays.copyOfRange(memory.getMemory(), ap+12, ap+16));
+            	    
+            	    for(int j=0;j<length;j++){
+                   	    c.append((char)memory.getMemory()[address + j]);
+            	    }
+            	    
+            	    switch(fd){
+            	    case 1:
+                		System.out.print(c);
+            	    	break;
+            	    }
+            		break;
+            	};
+               	break;
+            }
+        }
+    }
+
+	/*
+	 * メモリからフェッチ
+	 */
+    public static byte fetch(){
+    	//PCが指しているアドレスから1byte取得
+    	byte fetchByte = memory.getMemory()[pc];
+    	//PCを1アドレス進める
+    	pc++;
+    	return fetchByte;
+    }
+    
+    /*
+     * 4byteをリトルエンディアンで取得
+     */
+    public static int get4byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+
+    /*
+     * 8byteをリトルエンディアンで取得
+     */
+    public static int get8byte(byte[] b){
+        return ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).getInt();
+    }
+}
+```
