@@ -94,8 +94,8 @@ rはデータの操作対象となる位置を指します。
 ```java
 //  構成要素
 int pc;
-String text;
 int r;
+String text;
 byte[] data;
 ```
 
@@ -117,6 +117,14 @@ Brainf\*ckの実行を考えると、3つの段階に分かれます。
 Brainf\*ckを計算機とするならば、電源を入れた直後の段階にあたります。
 構成要素について、初期化されるのがどうなるか考えてみましょう。
 
+### プログラムカウンタ（pc）
+
+pcは0になっていなければなりません。
+
+### レジスタ（r）
+
+rは0になっていなければなりません。
+
 ### プログラム領域（text）
 
 Brainf\*ckは実行を始めるとすぐにプログラム実行することから、
@@ -125,14 +133,6 @@ Brainf\*ckは実行を始めるとすぐにプログラム実行することか�
 ### メモリ（data)
 
 dataは全て0になっていなければなりません。
-
-### プログラムカウンタ（pc）
-
-pcは0になっていなければなりません。
-
-### レジスタ（r）
-
-rは0になっていなければなりません。
 
 ## Brainf\*ckを初期化する
 
@@ -146,8 +146,8 @@ rは0になっていなければなりません。
 ```java
 //  初期化
 pc = 0;
-text = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
 r = 0;
+text = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
 data = new byte[30000];
 ```
 
@@ -377,14 +377,14 @@ public class Brainfxck {
 
         //  構成要素
         int pc;
-        String text;
         int r;
+        String text;
         byte[] data;
 
         //  初期化
         pc = 0;
-        text = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
         r = 0;
+        text = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
         data = new byte[30000];
 
         //  動作
@@ -776,7 +776,7 @@ if (c1 != c2) {
   プログラミング言語がマシンアーキテクチャだということがもっと強調されるべき
 * x mem→dataに直す
 * x 「Brainf*ckの初期状態を実装してみる」を「初期化する」のように改める
-* 変数の順序を直す `pc,text,r,mem` → `pr,r,text,mem`
+* x 変数の順序を直す `pc,text,r,mem` → `pr,r,text,mem`
 * サンプル5にコンソール出力の結果を付ける
 * サンプル5でループに入らないパターンがなかったら、ループに入らないパターンのプログラムもサンプルに追加する
 
