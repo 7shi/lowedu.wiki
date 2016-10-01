@@ -83,7 +83,7 @@ rはデータの操作対象となる位置を指します。
 ```
 
 まとめると、Brainf\*ckのアーキテクチャには、4つの構成要素がありました。
-プログラム領域（text）、メモリ（mem)、プログラムカウンタ（pc）、レジスタ（r）です。
+プログラム領域（text）、メモリ（data)、プログラムカウンタ（pc）、レジスタ（r）です。
 括弧の中は次の実装での変数名に対応します。
 
 ## Brainf\*ckのアーキテクチャを実装してみる
@@ -96,7 +96,7 @@ rはデータの操作対象となる位置を指します。
 int pc;
 String text;
 int r;
-byte[] mem;
+byte[] data;
 ```
 
 ## Brainf\*ckの実行を考える
@@ -122,9 +122,9 @@ Brainf\*ckを計算機とするならば、電源を入れた直後の段階に�
 Brainf\*ckは実行を始めるとすぐにプログラム実行することから、
 初期化の段階でtextにはプログラムがあることと考えられます。
 
-### メモリ（mem)
+### メモリ（data)
 
-memは全て0になっていなければなりません。
+dataは全て0になっていなければなりません。
 
 ### プログラムカウンタ（pc）
 
@@ -148,7 +148,7 @@ rは0になっていなければなりません。
 pc = 0;
 text = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
 r = 0;
-mem = new byte[30000];
+data = new byte[30000];
 ```
 
 ## 動作と停止
@@ -273,10 +273,10 @@ Brainf\*ckの命令は次の8つだけです。
 
 ```java
 //  "+"はレジスタが指す位置のデータを増やす
-++mem[r];
+++data[r];
 
 //  "-"はレジスタが指す位置のデータを増やす
---mem[r];
+--data[r];
 ```
 
 ### 入出力、".", ","
@@ -289,12 +289,12 @@ Javaでの一例として下のように書きました。
 
 ```java
 //  出力
-System.out.print((char) mem[r]);
+System.out.print((char) data[r]);
 
 //  入力
 do {
-    mem[r] = (byte) System.in.read();
-} while(mem[r] < (byte)' ');
+    data[r] = (byte) System.in.read();
+} while(data[r] < (byte)' ');
 ```
 
 ### 条件分岐、"[", "]"
@@ -330,7 +330,7 @@ do {
 
 ```java
 //  "["はレジスタが指す位置のデータが0なら、対応する"]"の直後へ飛びます。
-if(mem[r] == 0) {
+if(data[r] == 0) {
     //  出会った角括弧の数
     int count = 1;
     while(count > 0) {
@@ -345,7 +345,7 @@ if(mem[r] == 0) {
 }
 
 //  "]"はレジスタが指す位置のデータが0でないなら、対応する"["の直後へ飛びます。
-if(mem[r] != 0) {
+if(data[r] != 0) {
     //  出会った角括弧の数
     int count = 1;
     while(count > 0) {
@@ -379,13 +379,13 @@ public class Brainfxck {
         int pc;
         String text;
         int r;
-        byte[] mem;
+        byte[] data;
 
         //  初期化
         pc = 0;
         text = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
         r = 0;
-        mem = new byte[30000];
+        data = new byte[30000];
 
         //  動作
         while(text.length() > pc) {
@@ -406,25 +406,25 @@ public class Brainfxck {
                 break;
             case '+':
                 //  "+"はレジスタが指す位置のデータを増やす
-                ++mem[r];
+                ++data[r];
                 break;
             case '-':
                 //  "-"はレジスタが指す位置のデータを増やす
-                --mem[r];
+                --data[r];
                 break;
             case '.':
                 //  出力
-                System.out.print((char) mem[r]);
+                System.out.print((char) data[r]);
                 break;
             case ',':
                 //  入力
                 do {
-                    mem[r] = (byte) System.in.read();
-                } while(mem[r] < (byte)' ');
+                    data[r] = (byte) System.in.read();
+                } while(data[r] < (byte)' ');
                 break;
             case '[':
                 //  "["はレジスタが指す位置のデータが0なら、対応する"]"の直後へ飛びます。
-                if(mem[r] == 0) {
+                if(data[r] == 0) {
                     //  出会った角括弧の数
                     int count = 1;
                     while(count > 0) {
@@ -440,7 +440,7 @@ public class Brainfxck {
                 break;
             case ']':
                 //  "]"はレジスタが指す位置のデータが0でないなら、対応する"["の直後へ飛びます。
-                if(mem[r] != 0) {
+                if(data[r] != 0) {
                     //  出会った角括弧の数
                     int count = 1;
                     while(count > 0) {
@@ -774,7 +774,7 @@ if (c1 != c2) {
 * x データポインタ → レジスタに統一し、注釈を付ける
 * 「見た目は難解なBrainf*ckですが、言語仕様は極めて単純なマシンモデルになっています。」という文書をらませる
   プログラミング言語がマシンアーキテクチャだということがもっと強調されるべき
-* mem→dataに直す
+* x mem→dataに直す
 * 「Brainf*ckの初期状態を実装してみる」を「初期化する」のように改める
 * 変数の順序を直す `pc,text,r,mem` → `pr,r,text,mem`
 * サンプル5にコンソール出力の結果を付ける
