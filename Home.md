@@ -158,3 +158,8 @@
 * https://github.com/kusabanachi/VaxInterpreter ([パッチ](https://gist.github.com/7shi/0f4721fc510087c8458d))
 * https://github.com/hiro4669/ve3
 * https://bitbucket.org/7shi/vax (未完成)
+
+## メモ
+
+[[quwahara]]
+
