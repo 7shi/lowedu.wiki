@@ -109,6 +109,7 @@
 #### Alpha
 
 * [オペコード表](https://1drv.ms/x/s!Ai5Ti8744UX7iHzOuGFJ0JrBFhQN)
+* [Alpha Architecture Reference Manual, Fourth Edition](https://archive.org/details/dec-alpha_arch_ref)
 
 #### UNIX V6
 
