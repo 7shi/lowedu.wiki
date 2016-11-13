@@ -106,6 +106,10 @@
 * [UNIX/32V on SIMH 発動編](http://www.slideshare.net/xylnao/unix32-v-20100508) 2010.5.8
 * [Dennis M. Ritchieのこと](http://www.tom-yam.or.jp/2238/annex2.html) 2011.12.17
 
+#### Alpha
+
+* [オペコード表](https://1drv.ms/x/s!Ai5Ti8744UX7iHzOuGFJ0JrBFhQN)
+
 #### UNIX V6
 
 * [UNIX V6 インストールガイド](unix6)
