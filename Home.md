@@ -14,6 +14,10 @@
 1. 手直し・清書
 1. 完成
 
+## 途中経過
+
+* [2016年10月7日版Wordファイル](https://1drv.ms/w/s!Ai5Ti8744UX7huZEzrhhSdCawRYUDQ)
+
 ## 担当
 
 1. [はじめに](intro) (7)
