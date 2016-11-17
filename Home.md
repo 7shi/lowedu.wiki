@@ -32,6 +32,7 @@
     * [VAXの機械語教材（叩き台）](vaxintro)
 1. [BFと対比してフラグやループの説明 (つ)] (branch-and-flags)
 1. calls (ふ)
+    * [libcについて](libc)
     * [スタック、スタックフレーム](stackframe)
     * [エントリマスク](entrymask)
     * [Calls命令](calls)
