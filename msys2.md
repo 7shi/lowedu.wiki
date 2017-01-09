@@ -27,7 +27,7 @@ Windowsネイティブのコマンドが文字化けしたり、MSYS2起動時�
 回避するため、下記のコマンドでwinptyというパッケージをインストールします。
 
 ```text
-$ pacman -S base-devel gcc nasm yasm python tar zip winpty
+$ pacman -S base-devel gcc nasm yasm python tar zip winpty vim
 ```
 上記のコマンドを実行後、表示されるメッセージに従ってインストールを進めてください。
 
@@ -93,7 +93,7 @@ Textの下記設定でフォントに関する変更を行います。
 
 #### シェルの設定
 
-msysをインストールしたディレクトリ内のhome\Mainフォルダに存在する.bashrcを次のように修正してください。
+msysをインストールしたディレクトリ内のhome\Mainフォルダに存在する.bashrcファイルを好きなエディタで次のように修正してください。
 
 ※ 行頭の@@が行番号、+が追加、-が削除という意味です。-の後に同数の+が続く場合は、行に変更を加えていると解釈します。
 
@@ -146,5 +146,14 @@ msysをインストールしたディレクトリ内のhome\Mainフォルダに�
  #
 ```
 
+#### vimの設定
+
+msys2でテキストファイルを編集できるようにvimというテキストエディタを設定します。
+
+まず、設定ファイルのひな形をコピーします。
+
+```text
+$ cp /usr/share/vim/vim74/vimrc_example.vim .vimrc
+```
 
 ～続きを書く～
