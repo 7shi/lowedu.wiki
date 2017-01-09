@@ -91,4 +91,60 @@ Textの下記設定でフォントに関する変更を行います。
 
 設定後、[Save]ボタンをクリックすると変更が反映されます。
 
+#### シェルの設定
+
+msysをインストールしたディレクトリ内のhome\Mainフォルダに存在する.bashrcを次のように修正してください。
+
+※ 行頭の@@が行番号、+が追加、-が削除という意味です。-の後に同数の+が続く場合は、行に変更を加えていると解釈します。
+
+`
+@@ -14,6 +14,8 @@
+ # a patch to the msys2 mailing list.
+ 
+ # User dependent .bashrc file
++alias vi=vim
++alias hd='hexdump -C'
+ 
+ # If not running interactively, don't do anything
+ [[ "$-" != *i* ]] && return
+@@ -88,23 +90,23 @@
+ # alias mv='mv -i'
+ #
+ # Default to human readable figures
+-# alias df='df -h'
+-# alias du='du -h'
++alias df='df -h'
++alias du='du -h'
+ #
+ # Misc :)
+-# alias less='less -r'                          # raw control characters
+-# alias whence='type -a'                        # where, of a sort
+-# alias grep='grep --color'                     # show differences in colour
+-# alias egrep='egrep --color=auto'              # show differences in colour
+-# alias fgrep='fgrep --color=auto'              # show differences in colour
++alias less='less -r'                          # raw control characters
++alias whence='type -a'                        # where, of a sort
++alias grep='grep --color'                     # show differences in colour
++alias egrep='egrep --color=auto'              # show differences in colour
++alias fgrep='fgrep --color=auto'              # show differences in colour
+ #
+ # Some shortcuts for different directory listings
+-# alias ls='ls -hF --color=tty'                 # classify files in colour
+-# alias dir='ls --color=auto --format=vertical'
+-# alias vdir='ls --color=auto --format=long'
+-# alias ll='ls -l'                              # long list
+-# alias la='ls -A'                              # all but . and ..
+-# alias l='ls -CF'                              #
++alias ls='ls -F --color=tty'                 # classify files in colour
++alias dir='ls --color=auto --format=vertical'
++alias vdir='ls --color=auto --format=long'
++alias ll='ls -l'                              # long list
++alias la='ls -A'                              # all but . and ..
++alias l='ls -CF'                              #
+ 
+ # Umask
+ #
+`
+
+
 ～続きを書く～
