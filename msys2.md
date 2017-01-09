@@ -153,4 +153,19 @@ msys2でテキストファイルを編集できるようにvimというテキス
 $ cp /usr/share/vim/vim80/vimrc_example.vim .vimrc
 ```
 
-～続きを書く～
+以下のコマンドを実行して自動バックアップの無効化、行番号の表示、タブ幅、ビープ音の抑制などを付け加えます。
+
+```text
+set nobackup
+set noundofile
+set number
+set expandtab
+set ts=4
+set sw=4
+set visualbell
+set noerrorbells
+```
+
+MSYS2上で上記内容をペーストしようとして右クリックすると、vimにマウスイベントが取られてうまくいきません。[Shift]を押しながら右クリックしてください。（後述の中ボタンクリックでもペーストできます）
+
+以上でMSYS2のインストールと設定は完了です。
