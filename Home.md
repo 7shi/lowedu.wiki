@@ -20,24 +20,20 @@
 
 ## 担当
 
-1. [はじめに](intro) (7)
-1. BF・ASCII (q)
+1. [はじめに](intro)
+1. BF・ASCII
     * [Brain*uck実装案内](brainfuck-implementation-guide)
-1. [ビット・バイトオーダーなど](intro-bin) (7) 元ネタ: [1](http://qiita.com/7shi/items/41d262ca11ea16d85abc), [2](http://qiita.com/7shi/items/6887e7939c0168a0eb21), [3](http://qiita.com/7shi/items/026839b2bc193dbfb0cb)
-    * 実地確認はPython
-    * 16進数、2進数
-    * 符号
-    * Java特有のテクニックを紹介
+1. [環境作成手順※未完成](install tools)
 1. [小さなバイナリ(k+n)](tinybin)
     * [VAXの機械語教材（叩き台）](vaxintro)
-1. [BFと対比してフラグやループの説明 (つ)] (branch-and-flags)
-1. calls (ふ)
+1. [BFと対比してフラグやループの説明] (branch-and-flags)
+1. calls
     * [libcについて](libc)
     * [スタック、スタックフレーム](stackframe)
     * [エントリマスク](entrymask)
     * [Calls命令](calls)
     * [Ret命令](ret)
-1. 簡単なCでシステムコールの説明など (ふ)
+1. 簡単なCでシステムコールの説明など
     * => [open/close/readシステムコール](opencloseread)
     * => [creat/lseekシステムコールとf(open/read/write/close/seek)](creatlseek)
     * => [sbrkシステムコール](sbrk)
@@ -47,9 +43,9 @@
     * => [fork/waitシステムコール](forkwait)
     * => [execシステムコール](exec)
     * => [exitシステムコール](exit)
-1. コマンドの動作確認 (ふ)
+1. コマンドの動作確認
     * cat, echo, yes, cal, nm, strip
-1. ツールチェイン (く)
+1. ツールチェイン
     * アセンブラ、プリプロセッサ、コンパイラ、リンカ
     * カーネルビルド
 1. シェル
@@ -64,6 +60,14 @@
     * 命令リファレンス（必要最小限）
     * システムコールリファレンス
     * MSYS2のインストール手順
+
+以下はその都度説明して章にはしない。
+
+* [ビット・バイトオーダーなど](intro-bin) 元ネタ: [1](http://qiita.com/7shi/items/41d262ca11ea16d85abc), [2](http://qiita.com/7shi/items/6887e7939c0168a0eb21), [3](http://qiita.com/7shi/items/026839b2bc193dbfb0cb)
+    * 実地確認はPython
+    * 16進数、2進数
+    * 符号
+    * Java特有のテクニックを紹介
 
 ## 完了
 
@@ -172,5 +176,3 @@
 ## メモ
 
 [[quwahara]]
-
-[環境作成手順※未完成](install tools)
