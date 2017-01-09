@@ -21,30 +21,27 @@
 ## 担当
 
 1. [はじめに](intro)
-1. [環境作成手順※未完成](install tools)
-1. BF・ASCII
-    * [Brain*uck実装案内](brainfuck-implementation-guide)
-1. [小さなバイナリ(k+n)](tinybin)
-    * [VAXの機械語教材（叩き台）](vaxintro)
-1. [BFと対比してフラグやループの説明] (branch-and-flags)
-1. calls
+1. [環境構築](install tools)
+1. [Brainf*ck](brainfuck-implementation-guide)
+1. [VAX](vaxintro) （[資料](tinybin)）
+1. [フラグと分岐](branch-and-flags)
+1. ABI
     * [libcについて](libc)
     * [スタック、スタックフレーム](stackframe)
     * [エントリマスク](entrymask)
     * [Calls命令](calls)
     * [Ret命令](ret)
-1. 簡単なCでシステムコールの説明など
-    * => [open/close/readシステムコール](opencloseread)
-    * => [creat/lseekシステムコールとf(open/read/write/close/seek)](creatlseek)
-    * => [sbrkシステムコール](sbrk)
-    * => [accessシステムコール](access)
-    * => [statシステムコール](stat)
-    * => [chmodシステムコール](chmod)
-    * => [fork/waitシステムコール](forkwait)
-    * => [execシステムコール](exec)
-    * => [exitシステムコール](exit)
-1. コマンドの動作確認
-    * cat, echo, yes, cal, nm, strip
+1. システムコール
+    * [open/close/readシステムコール](opencloseread)
+    * [creat/lseekシステムコールとf(open/read/write/close/seek)](creatlseek)
+    * [sbrkシステムコール](sbrk)
+    * [accessシステムコール](access)
+    * [statシステムコール](stat)
+    * [chmodシステムコール](chmod)
+    * [fork/waitシステムコール](forkwait)
+    * [execシステムコール](exec)
+    * [exitシステムコール](exit)
+    * コマンドの動作確認 (cat, echo, yes, cal, nm, strip)
 1. ツールチェイン
     * アセンブラ、プリプロセッサ、コンパイラ、リンカ
     * カーネルビルド
@@ -52,12 +49,13 @@
     * ディレクトリのエミュレート: ls, pwd
     * パイプ
     * make
-1. 付録
-    * [MSYS2のインストールと設定](msys2)
-    * 命令リファレンス（必要最小限）
+
+* 付録
+    * [A. MSYS2のインストールと設定](msys2)
+    * 命令リファレンス
     * システムコールリファレンス
     * 他のCPUとの比較
-        *  [PDP-11](PDP11)
+        * [PDP-11](PDP11)
         * Alpha
         * x86
 
