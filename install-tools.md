@@ -16,7 +16,7 @@ cd lowEducation/vax (例)
 
 Mercurialというソースコード管理システムからvaxrunを自分のPCにダウンロードします。
 
-!!! Mercurialは本で提供するZIPに内包される予定 !!!
+!!! Mercurialは本で提供するzipに内包される予定 !!!
 
 ```text
 $ hg clone https://bitbucket.org/7shi/vaxrun
