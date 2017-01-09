@@ -26,7 +26,7 @@ $ hg clone https://bitbucket.org/7shi/vaxrun
 $ cd vaxrun
 ```
 
-makeという、ダウンロードしたvaxrunを使用できるように〇〇〇するコマンドを実行します。
+ダウンロードしたvaxrunを使用できるように以下のコマンドを実行します。
 
 ```text
 $ make install-msys2
