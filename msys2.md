@@ -29,6 +29,7 @@ Windowsネイティブのコマンドが文字化けしたり、MSYS2起動時�
 ```text
 $ pacman -S base-devel gcc nasm yasm python tar zip winpty
 ```
+上記のコマンドを実行後、表示されるメッセージに従ってインストールを進めてください。
 
 ### ショートカットを設定する
 
