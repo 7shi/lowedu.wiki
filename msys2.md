@@ -66,6 +66,7 @@ $ start .
 ```
 
 配布物には複数のフォントがありますが、以下に示すどちらかだけをインストールすれば良いでしょう。Discordの方は7やZなどに特徴があります。
+インストールはインストールしたいフォントのファイルの右クリックメニューから「インストール」を選択することで可能です。
 
 * RictyDiminished-Regular.ttf
 * RictyDiminishedDiscord-Regular.ttf
