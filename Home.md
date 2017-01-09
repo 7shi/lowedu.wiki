@@ -16,7 +16,8 @@
 
 ## 途中経過
 
-* [2016年10月7日版Wordファイル](https://1drv.ms/w/s!Ai5Ti8744UX7huZEzrhhSdCawRYUDQ)
+* [2017年01月09日版Wordファイル](https://1drv.ms/w/s!Ai5Ti8744UX7h5EGeza6TQtAkHYnNg)
+* [2016年10月07日版Wordファイル](https://1drv.ms/w/s!Ai5Ti8744UX7huZEzrhhSdCawRYUDQ)
 
 ## 担当
 
