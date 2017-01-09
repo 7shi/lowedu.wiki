@@ -21,9 +21,9 @@
 ## 担当
 
 1. [はじめに](intro)
+1. [環境作成手順※未完成](install tools)
 1. BF・ASCII
     * [Brain*uck実装案内](brainfuck-implementation-guide)
-1. [環境作成手順※未完成](install tools)
 1. [小さなバイナリ(k+n)](tinybin)
     * [VAXの機械語教材（叩き台）](vaxintro)
 1. [BFと対比してフラグやループの説明] (branch-and-flags)
